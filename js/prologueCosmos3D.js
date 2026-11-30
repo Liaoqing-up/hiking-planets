@@ -18,7 +18,7 @@ import {
   getSurfaceRadius,
   latLonToUnitVec,
   seededRand,
-} from "./sphereMath.js?v=5.4.2-cangshan-nebula";
+} from "./sphereMath.js?v=5.4.3-strict-host-auth";
 
 // 4 阶温暖《小王子》绘本色阶贴图（紫罗兰暮影 → 暖米烛光，NearestFilter 保持微缩山脊利落不发糊！）
 function createCrispToonRamp() {

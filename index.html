@@ -23,9 +23,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="行者的星球" />
   <title>行者的星球 · 山海皆星辰 | TRAILS AMONG THE STARS</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png?v=5.4.2-cangshan-nebula" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5.4.2-cangshan-nebula" />
-  <link rel="manifest" href="./manifest.webmanifest?v=5.4.2-cangshan-nebula" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png?v=5.4.3-strict-host-auth" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5.4.3-strict-host-auth" />
+  <link rel="manifest" href="./manifest.webmanifest?v=5.4.3-strict-host-auth" />
   <script type="importmap">
     {
       "imports": {
@@ -70,7 +70,7 @@
       50% { transform: scale(1.12); opacity: 1; }
     }
   </style>
-  <link rel="stylesheet" href="./styles.css?v=5.4.2-cangshan-nebula" />
+  <link rel="stylesheet" href="./styles.css?v=5.4.3-strict-host-auth" />
   <script>
     window.addEventListener("load", function () {
       setTimeout(function () {
@@ -287,7 +287,7 @@
         <div id="universe-switcher" class="universe-switcher" role="tablist" aria-label="星际导航栏">
           <button type="button" id="btn-uni-home" class="uni-tab active" title="一键返回我的主场星系">🪐 我的星系</button>
           <button type="button" id="btn-open-observatory-map" class="uni-tab observatory-uni-tab" title="展开《星海观星台》，拜访创世四星主、搜索山友或虫洞偶遇">🔭 星海串门 · 发现星友 ▾</button>
-          <button type="button" id="btn-open-creator" class="uni-tab creator-tab" title="上传实拍照片或 GPX 轨迹，铸造你的新星球">✨ 造一颗星</button>
+          <button type="button" id="btn-open-creator" class="uni-tab creator-tab hidden" title="上传实拍照片或 GPX 轨迹，在你的专属星系铸造新星球">✨ 造一颗星</button>
           <button type="button" id="btn-open-passport-map" class="uni-tab passport-uni-tab" title="管理你的星际行者护照与专属网址">🪪 行者护照</button>
         </div>
         <p id="scroll-latin" class="scroll-latin">LE VOYAGE DU RANDONNEUR</p>
@@ -423,7 +423,7 @@
       <button id="btn-hud-atlas" type="button" class="dock-btn" title="翻阅全星系明信片总图集 [G]">
         📖 印记
       </button>
-      <button id="btn-neighbor-hub" type="button" class="dock-btn neighbor-dock-btn" title="星际漂流瓶 · 串门互动 · 双星同频 [N]">
+      <button id="btn-neighbor-hub" type="button" class="dock-btn neighbor-dock-btn" title="星际漂流瓶 · 串门留言与赠玫瑰 [N]">
         🍾 漂流瓶
       </button>
       <button id="btn-hud-observatory" type="button" class="dock-btn" title="打开《星海观星台 · 万星名录》串门其他星友 [O]">
@@ -1047,7 +1047,7 @@
         <section id="obs-founders-section" class="obs-section">
           <div class="obs-section-head">
             <span class="obs-section-title">👑 创世领航四星系 · 镇馆标杆宇宙</span>
-            <span class="obs-section-meta">24+ 颗手工精雕山海星球 · 支持双星同频</span>
+            <span class="obs-section-meta">24+ 颗手工精雕山海星球 · 登录护照可触发跨宇宙双星同频</span>
           </div>
           <div id="obs-founders-grid" class="obs-founders-grid"></div>
         </section>
@@ -1085,7 +1085,7 @@
       }
     }, 1000);
   </script>
-  <script type="module" src="./js/app.bundle.js?v=5.4.2-cangshan-nebula"></script>
+  <script type="module" src="./js/app.bundle.js?v=5.4.3-strict-host-auth"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       let swReloading = false;

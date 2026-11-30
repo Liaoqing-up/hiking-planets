@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.2-cangshan-nebula";
-import { RESONANCE_LINKS } from "./kittyUniverse.js?v=5.4.2-cangshan-nebula";
+import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.3-strict-host-auth";
+import { RESONANCE_LINKS } from "./kittyUniverse.js?v=5.4.3-strict-host-auth";
 import {
   HOST_REGISTRY,
   RESONANCE_CLUSTERS,
@@ -15,7 +15,7 @@ import {
   checkPlanetResonance,
   isLucaCyclingPlanet,
   getUniverseProfile,
-} from "./universeRegistry.js?v=5.4.2-cangshan-nebula";
+} from "./universeRegistry.js?v=5.4.3-strict-host-auth";
 import {
   loadSocialState,
   saveSocialState,
@@ -27,18 +27,18 @@ import {
   generateNeighborInviteCardDataUrl,
   encodeReplyLetter,
   decodeReplyLetter,
-} from "./neighborSocial.js?v=5.4.2-cangshan-nebula";
-import { sound } from "./audio.js?v=5.4.2-cangshan-nebula";
-import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.2-cangshan-nebula";
-import { PLANET_RADIUS, latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.2-cangshan-nebula";
-import { buildPlanetWorld } from "./planetBuilder3D.js?v=5.4.2-cangshan-nebula";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.2-cangshan-nebula";
-import { buildPlanetCreature, CREATURE_CATALOG } from "./creatures3D.js?v=5.4.2-cangshan-nebula";
-import { createSkyWonders } from "./skyWonders3D.js?v=5.4.2-cangshan-nebula";
-import { buildManiCairn3D, loadManiNotes, addManiNote } from "./maniCairn.js?v=5.4.2-cangshan-nebula";
-import { generateSummitTicketDataUrl, PLANET_SEAL_TITLE } from "./summitTicket.js?v=5.4.2-cangshan-nebula";
-import { applySmartPhotoPosition, savePhotoPan } from "./photoFocus.js?v=5.4.2-cangshan-nebula";
-import { buildCampfireRig } from "./campfireRadio.js?v=5.4.2-cangshan-nebula";
+} from "./neighborSocial.js?v=5.4.3-strict-host-auth";
+import { sound } from "./audio.js?v=5.4.3-strict-host-auth";
+import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.3-strict-host-auth";
+import { PLANET_RADIUS, latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.3-strict-host-auth";
+import { buildPlanetWorld } from "./planetBuilder3D.js?v=5.4.3-strict-host-auth";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.3-strict-host-auth";
+import { buildPlanetCreature, CREATURE_CATALOG } from "./creatures3D.js?v=5.4.3-strict-host-auth";
+import { createSkyWonders } from "./skyWonders3D.js?v=5.4.3-strict-host-auth";
+import { buildManiCairn3D, loadManiNotes, addManiNote } from "./maniCairn.js?v=5.4.3-strict-host-auth";
+import { generateSummitTicketDataUrl, PLANET_SEAL_TITLE } from "./summitTicket.js?v=5.4.3-strict-host-auth";
+import { applySmartPhotoPosition, savePhotoPan } from "./photoFocus.js?v=5.4.3-strict-host-auth";
+import { buildCampfireRig } from "./campfireRadio.js?v=5.4.3-strict-host-auth";
 import {
   buildHotpotRig,
   encodeFlagToken,
@@ -47,15 +47,15 @@ import {
   savePlantedFlag,
   buildFlagMesh,
   generateDuoFinisherCertDataUrl,
-} from "./trailSocialExtras.js?v=5.4.2-cangshan-nebula";
-import { createFootprintTrail } from "./footprints3D.js?v=5.4.2-cangshan-nebula";
+} from "./trailSocialExtras.js?v=5.4.3-strict-host-auth";
+import { createFootprintTrail } from "./footprints3D.js?v=5.4.3-strict-host-auth";
 import {
   renderCreaturePortrait,
   capturePhotoWallpaper,
   generateGrandPassportDataUrl,
   generatePostcardBookmarkDataUrl,
-} from "./bestiaryAndExtras.js?v=5.4.2-cangshan-nebula";
-import { resolveShareSiteOrigin, normalizeCloudMediaUrl } from "./cloudConfig.js?v=5.4.2-cangshan-nebula";
+} from "./bestiaryAndExtras.js?v=5.4.3-strict-host-auth";
+import { resolveShareSiteOrigin, normalizeCloudMediaUrl } from "./cloudConfig.js?v=5.4.3-strict-host-auth";
 import {
   restoreCloudSession,
   getCurrentProfile,
@@ -75,20 +75,20 @@ import {
   postCloudBottleNote,
   fetchCloudPlantedFlags,
   saveCloudPlantedFlag,
-} from "./cloudClient.js?v=5.4.2-cangshan-nebula";
+} from "./cloudClient.js?v=5.4.3-strict-host-auth";
 import {
   compressTravelPhoto,
   compressAndUploadPhotos,
   requestPlanetAiInspiration,
-} from "./photoPlanetBuilder.js?v=5.4.2-cangshan-nebula";
-import { parseGpxTrackFile } from "./gpxTrackParser.js?v=5.4.2-cangshan-nebula";
+} from "./photoPlanetBuilder.js?v=5.4.3-strict-host-auth";
+import { parseGpxTrackFile } from "./gpxTrackParser.js?v=5.4.3-strict-host-auth";
 import {
   createObservatoryController,
   recordVisitedGalaxy,
   markSessionPlanetSeen,
   resetSessionSeenPlanets,
-} from "./starObservatory.js?v=5.4.2-cangshan-nebula";
-import { buildPrologueCosmosWorld } from "./prologueCosmos3D.js?v=5.4.2-cangshan-nebula";
+} from "./starObservatory.js?v=5.4.3-strict-host-auth";
+import { buildPrologueCosmosWorld } from "./prologueCosmos3D.js?v=5.4.3-strict-host-auth";
 
 const socialState = loadSocialState();
 // 自动清理早期测试「造星工坊」残留在本地缓存里的示例星球「武功山顶」，确保清哥原生 6 星纯净
@@ -649,7 +649,12 @@ function applyHostRoleUI(role, rebuildScene = false) {
   const heading = document.getElementById("title-main-heading");
   const poem = document.getElementById("title-main-poem");
   const startBtn = document.getElementById("btn-start-journey");
-  if (eyebrow) eyebrow.textContent = hostCfg.titleEyebrow;
+  const isMyHomeRole = getMyAuthenticatedBoundRole() === activeHostRole;
+  if (eyebrow) {
+    eyebrow.textContent = isMyHomeRole
+      ? hostCfg.titleEyebrow
+      : hostCfg.titleEyebrow.replace(/主场$/, "");
+  }
   if (heading) heading.textContent = hostCfg.titleHeading;
   if (poem) poem.textContent = hostCfg.titlePoem;
   if (startBtn) startBtn.textContent = hostCfg.startBtnText;
@@ -663,12 +668,31 @@ function applyHostRoleUI(role, rebuildScene = false) {
   }
 }
 
+function getMyAuthenticatedBoundRole() {
+  const myProf = getCurrentProfile();
+  if (!isCloudLoggedIn() || !myProf?.legacy_role) return null;
+  return HOST_REGISTRY[myProf.legacy_role] ? myProf.legacy_role : null;
+}
+
+function isViewingOwnHomeUniverse() {
+  const myProf = getCurrentProfile();
+  if (!isCloudLoggedIn() || !myProf) return false;
+  const myBoundRole = getMyAuthenticatedBoundRole();
+  if (myBoundRole) return currentUniverse === myBoundRole;
+  return (
+    currentUniverse === "custom" &&
+    Boolean(activeCustomProfile && activeCustomProfile.handle === myProf.handle)
+  );
+}
+
 function syncTopUniverseBar() {
   const homeBtn = document.getElementById("btn-uni-home");
   const obsBtn = document.getElementById("btn-open-observatory-map");
+  const creatorBtn = document.getElementById("btn-open-creator");
+  const obsCreateBtn = document.getElementById("btn-obs-go-create");
   const myProf = getCurrentProfile();
   const loggedIn = isCloudLoggedIn() && Boolean(myProf);
-  const myBoundRole = loggedIn && myProf.legacy_role && HOST_REGISTRY[myProf.legacy_role] ? myProf.legacy_role : null;
+  const myBoundRole = getMyAuthenticatedBoundRole();
 
   let isAtHome = false;
   let homeLabel = "🪐 我的星系";
@@ -691,6 +715,18 @@ function syncTopUniverseBar() {
       homeBtn.classList.add("hidden");
       homeBtn.classList.remove("active");
     }
+  }
+
+  // 严格造星权限：游客不能在任何他人星系造星，已登录星主也只能在「自己的主场星系」显示造星入口！
+  if (creatorBtn) {
+    creatorBtn.classList.toggle("hidden", !(loggedIn && isAtHome));
+  }
+  if (obsCreateBtn) {
+    obsCreateBtn.textContent = !loggedIn
+      ? "🪪 申领护照 · 开启我的星系"
+      : isAtHome
+        ? "✨ 造一颗我的新星"
+        : "🪐 回我的星系造星";
   }
 
   if (obsBtn) {
@@ -817,11 +853,11 @@ const elMapStats = document.getElementById("map-stats");
 const elMapQuote = document.getElementById("map-quote");
 
 const hasResonanceWithActiveHost = (planet) => {
-  const myProf = getCurrentProfile();
-  const myBound = isCloudLoggedIn() && myProf?.legacy_role && HOST_REGISTRY[myProf.legacy_role] ? myProf.legacy_role : null;
-  // 无论是否登录，亚丁 / 扎尕那 / 天山等跨星主同频星球都保留跨宇宙水晶碑，方便探索多元星系！
-  if (myBound) return checkPlanetResonance(planet, myBound);
-  return RESONANCE_CLUSTERS.some((c) => c.ids.includes(planet?.id));
+  // 跨宇宙双星同频仅对「已登录且本人星系确实拥有同脉路线」的行者生效；
+  // 未登录游客（远方旅人）尚未拥有任何星球，访问星主扉页/星图绝不冒出虚假的「⚡同频」！
+  const myBound = getMyAuthenticatedBoundRole();
+  if (!myBound) return false;
+  return checkPlanetResonance(planet, myBound);
 };
 
 const planetNodeEls = [];
@@ -835,9 +871,7 @@ function initScrollMapUI() {
   // 新注册/未造星的独立行者星系：展示纯净诗意的「待点亮星云」空白画布与造星召唤卡
   if (PLANETS.length === 0) {
     const ownerLabel = escapeNoteHtml(activeCustomProfile?.display_name || activeCustomProfile?.handle || "新行者");
-    const isMyOwn = Boolean(
-      activeCustomProfile && getCurrentProfile()?.handle === activeCustomProfile.handle
-    );
+    const isMyOwn = isViewingOwnHomeUniverse();
     const emptyWrap = document.createElement("div");
     emptyWrap.className = "empty-galaxy-cradle";
     emptyWrap.innerHTML = `
@@ -1100,9 +1134,7 @@ function refreshScrollMapBadges() {
 function selectMapPlanet(idx) {
   if (PLANETS.length === 0) {
     selectedPlanetIdx = 0;
-    const isMyOwn = Boolean(
-      activeCustomProfile && getCurrentProfile()?.handle === activeCustomProfile.handle
-    );
+    const isMyOwn = isViewingOwnHomeUniverse();
     const handleText = activeCustomProfile?.handle ? `@${activeCustomProfile.handle}` : "@hiker";
     elMapChapter.textContent = `GENESIS NEBULA · 初生星云 (${handleText})`;
     elMapTitle.textContent = isMyOwn ? "第 0 颗星 · 等待你的山海记忆" : "静谧星云 · 尚未铸星";
@@ -1233,7 +1265,7 @@ const elPromptText = document.getElementById("prompt-interact-text");
 
 function enterPlanet(idx) {
   if (!PLANETS.length || !PLANETS[idx]) {
-    if (getCurrentProfile()) openCreatorModal();
+    if (isViewingOwnHomeUniverse()) openCreatorModal();
     return;
   }
   selectedPlanetIdx = idx;
@@ -3268,7 +3300,7 @@ document.getElementById("btn-enter-planet").addEventListener("click", () => {
   const enterBtn = document.getElementById("btn-enter-planet");
   if (enterBtn?.disabled) return;
   if (PLANETS.length === 0) {
-    openCreatorModal();
+    if (isViewingOwnHomeUniverse()) openCreatorModal();
     return;
   }
   enterPlanet(selectedPlanetIdx);
@@ -3840,7 +3872,8 @@ function updatePlanetExploration(dt, elapsed) {
       const ownerDisplay =
         HOST_REGISTRY[pOwner]?.name || activePlanet.ownerName || activeCustomProfile?.display_name || "星球主人";
       const greetMsg = !isMyOwnPlanet
-        ? activePlanet.hostSpotGreeting ||
+        ? (hasResonanceWithActiveHost(activePlanet) && activePlanet.hostResonanceGreeting) ||
+          activePlanet.hostSpotGreeting ||
           (pOwner === "kitty"
             ? `🐾 Kitty 朝${visitorLabel}开心挥手：欢迎来「${activePlanet.name}」串门！`
             : pOwner === "miemie"
@@ -4767,6 +4800,8 @@ function buildResonanceNote(leftRole, rightRole, clusterIds, isSelfLeft) {
 }
 
 function openResonanceModal(planetId, preferredPartnerRole = null) {
+  const myBound = getMyAuthenticatedBoundRole();
+  if (!myBound) return;
   const pid = planetId || activePlanet?.id || PLANETS[selectedPlanetIdx]?.id;
   const cluster = RESONANCE_CLUSTERS.find((c) => c.ids.includes(pid));
   if (!cluster) return;
@@ -4776,8 +4811,8 @@ function openResonanceModal(planetId, preferredPartnerRole = null) {
 
   const curRole = curP.owner || "mine";
   const memberRoles = Object.keys(cluster.members);
-  const selfInCluster = Boolean(cluster.members[activeHostRole]);
-  const leftRole = selfInCluster ? activeHostRole : curRole;
+  const selfInCluster = Boolean(cluster.members[myBound]);
+  const leftRole = selfInCluster ? myBound : curRole;
   const otherRoles = memberRoles.filter((r) => r !== leftRole);
   const rightRole =
     preferredPartnerRole && otherRoles.includes(preferredPartnerRole)
@@ -4911,19 +4946,44 @@ let pendingCreatorFiles = [];
 let pendingGpxParsed = null;
 let passportAuthMode = "login";
 
-function openCreatorModal() {
+async function navigateToMyHomeUniverse() {
+  const myProf = getCurrentProfile();
+  if (!isCloudLoggedIn() || !myProf) return false;
+  const myBound = getMyAuthenticatedBoundRole();
+  if (myBound) {
+    if (activeCustomProfile?.handle !== myProf.handle) {
+      await loadUserUniverseByHandle(myProf.handle, { autoOpenMap: true });
+    } else {
+      applyHostRoleUI(myBound, false);
+      switchUniverse(myBound);
+      openStarMap();
+    }
+  } else {
+    await loadUserUniverseByHandle(myProf.handle, { autoOpenMap: true });
+  }
+  return true;
+}
+
+async function openCreatorModal() {
+  const prof = getCurrentProfile();
+  if (!isCloudLoggedIn() || !prof) {
+    openPassportModal(true);
+    showWonderToast("🪪 请先申领你的星际行者护照，即可在属于你自己的专属星系里造星！", 4400);
+    return;
+  }
+  if (!isViewingOwnHomeUniverse()) {
+    showWonderToast("🪐 只能在自己的星系中造星哦，正在带你回到个人主场星系…", 3600);
+    await navigateToMyHomeUniverse();
+  }
   creatorModalOpen = true;
   ensureHistoryGuard();
-  const prof = getCurrentProfile();
   const ownerInput = document.getElementById("cr-owner");
-  if (prof && ownerInput && !ownerInput.value) {
+  if (ownerInput && !ownerInput.value) {
     ownerInput.value = prof.display_name || "";
   }
   const hintEl = document.getElementById("cr-cloud-hint");
   if (hintEl) {
-    hintEl.textContent = prof
-      ? `✅ 已连接护照 @${prof.handle}：上传的旅途照片与新星球将永久刻入你的云端个人宇宙！`
-      : "💡 免登录可生成轻量客座链接；若想上传真实照片并永久保存进个人星系，请先点右上角「🪪 行者护照」登录。";
+    hintEl.textContent = `✅ 已连接护照 @${prof.handle}：上传的旅途照片与新星球将永久刻入你的专属星系！`;
   }
   document.getElementById("creator-share-result")?.classList.add("hidden");
   document.getElementById("modal-create-planet")?.classList.remove("hidden");
@@ -5199,9 +5259,14 @@ const observatoryCtrl = createObservatoryController({
     });
     trackEvent("观星台拜访社区星友", { handle });
   },
-  onOpenCreator: () => {
+  onOpenCreator: async () => {
     closeObservatoryModal();
-    openCreatorModal();
+    if (!isCloudLoggedIn() || !getCurrentProfile()) {
+      openPassportModal(true);
+      showWonderToast("🪪 申领星际行者护照后，即可开启专属星系并亲手造星！", 4400);
+      return;
+    }
+    await openCreatorModal();
   },
   onToast: showWonderToast,
   playHover: () => {
@@ -5290,9 +5355,9 @@ document.getElementById("btn-copy-pp-url")?.addEventListener("click", async () =
 });
 
 document.getElementById("btn-close-passport-logged")?.addEventListener("click", closePassportModal);
-document.getElementById("btn-pp-build-planet")?.addEventListener("click", () => {
+document.getElementById("btn-pp-build-planet")?.addEventListener("click", async () => {
   closePassportModal();
-  openCreatorModal();
+  await openCreatorModal();
 });
 
 document.getElementById("pp-bind-legacy-select")?.addEventListener("change", async (e) => {
@@ -5427,7 +5492,7 @@ document.getElementById("btn-map-resonance")?.addEventListener("click", () => {
 document.getElementById("btn-neighbor-hub")?.addEventListener("click", openNeighborHubModal);
 document.getElementById("btn-close-neighbor-hub")?.addEventListener("click", closeNeighborHubModal);
 document.getElementById("btn-hub-resonance")?.addEventListener("click", () => {
-  if (activePlanet) openResonanceModal(activePlanet.id);
+  if (activePlanet && hasResonanceWithActiveHost(activePlanet)) openResonanceModal(activePlanet.id);
 });
 document.getElementById("btn-close-resonance")?.addEventListener("click", closeResonanceModal);
 
@@ -5900,37 +5965,19 @@ document.getElementById("creator-form")?.addEventListener("submit", async (e) =>
       trackEvent("云端铸造个人照片星球", { handle: prof.handle, name: cfg.planetName, photos: waypoints.length });
       return;
     } catch (err) {
-      showWonderToast(`⚠️ 云端造星遇到风雪：${err?.message || "已为你自动降级为免登录分享卡"}`, 4800);
+      showWonderToast(`⚠️ 云端造星遇到风雪：${err?.message || "请检查网络后重试"}`, 4800);
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = "🪐 点亮新星球并生成微信串门邀请链接";
       }
     }
+    return;
   }
 
-  // 分支 B：未登录游客快速体验 -> 零后端 Base64 轻量客座星球（若选了照片也提示登录可永久存图）
-  if (pendingCreatorFiles.length > 0 && !isCloudLoggedIn()) {
-    showWonderToast("💡 提示：游客链接不含大图文件；点右上角「🪪 行者护照」10 秒注册即可把真照片永久装上星球！", 5200);
-  }
-  const token = encodeGuestPlanetPayload(cfg);
-  const rawMini = {
-    o: cfg.ownerName, n: cfg.planetName, e: cfg.elevation,
-    t: cfg.template, c: cfg.creature, q: cfg.quote, m: cfg.memory,
-  };
-  socialState.customPlanets.push(rawMini);
-  saveSocialState(socialState);
-  const hydrated = hydrateGuestPlanet(rawMini);
-  guestPlanets.push(hydrated);
-  latestCreatedGuestPlanet = hydrated;
-  latestCreatedShareUrl = `${baseOrigin}?guest=${token}`;
-
-  document.getElementById("cr-share-url").value = latestCreatedShareUrl;
-  document.getElementById("creator-share-result")?.classList.remove("hidden");
-  switchUniverse("mine", hydrated.id);
-  sound.init();
-  sound.playSelectPlanet();
-  trackEvent("创建客座邻居星球", { name: cfg.planetName });
+  closeCreatorModal();
+  openPassportModal(true);
+  showWonderToast("🪪 请先登录星际行者护照，只能在属于你自己的专属星系中造星哦！", 4600);
 });
 
 document.getElementById("btn-copy-share-url")?.addEventListener("click", () => {

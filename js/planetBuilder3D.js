@@ -13,8 +13,8 @@ import {
   getSurfaceRadius,
   seededRand,
   placeOnSphere,
-} from "./sphereMath.js?v=5.4.2-cangshan-nebula";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.2-cangshan-nebula";
+} from "./sphereMath.js?v=5.4.3-strict-host-auth";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.3-strict-host-auth";
 
 export {
   PLANET_RADIUS,

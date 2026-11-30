@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.2-cangshan-nebula";
+import { latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.3-strict-host-auth";
 
 const UP = new THREE.Vector3(0, 1, 0);
 

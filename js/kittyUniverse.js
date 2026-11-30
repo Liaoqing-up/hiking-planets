@@ -298,7 +298,8 @@ export const KITTY_PLANETS = [
     distance: "双线掠影",
     maxElevation: "4650m",
     quote: "措美峰东线的海子还凝着蓝白冰凌，翻过垭口便是扎尕那云雾缠绕的绿野石城。",
-    hostSpotGreeting: "🐾 Kitty：呀！你也走过措美峰和扎尕那！快去点亮旁边的「⚡双星同频碑」看看我们各自眼里的甘南！",
+    hostSpotGreeting: "🐾 Kitty：欢迎来到甘南秘境！从措美峰蓝冰海子翻过风雪垭口，前面就是云雾缭绕的扎尕那石城啦～",
+    hostResonanceGreeting: "🐾 Kitty：呀！你也走过措美峰和扎尕那！快去点亮旁边的「⚡双星同频碑」看看我们各自眼里的甘南！",
     palette: {
       halo: "#8cd4e8",
       low: "#3d7850",
@@ -456,7 +457,8 @@ export const KITTY_PLANETS = [
     distance: "天山秘径",
     maxElevation: "3800m",
     quote: "背起沉甸甸的重装行囊踏入乌孙古道，一步一脚印翻越天山深处的峡谷与达坂。",
-    hostSpotGreeting: "🐾 Kitty：乌孙古道重装徒步超硬核！你走了伊犁琼库什台，我们刚好在天山南北遥相呼应耶！",
+    hostSpotGreeting: "🐾 Kitty：欢迎来天山深处的乌孙古道！重装涉溪翻越达坂超硬核，快顺着峡谷去看看天堂湖吧～",
+    hostResonanceGreeting: "🐾 Kitty：乌孙古道重装徒步超硬核！你走了伊犁琼库什台，我们刚好在天山南北遥相呼应耶！",
     palette: {
       halo: "#7ad4c8",
       low: "#356e5c",
@@ -536,7 +538,8 @@ export const KITTY_PLANETS = [
     distance: "雪域圣境",
     maxElevation: "4700m",
     quote: "在蓝色星球上的最后一片净土仰望雪山，还在木栈道栏杆上遇见了一只不怕人的贪吃小松鼠！",
-    hostSpotGreeting: "🐾 Kitty：太巧啦你也来过亚丁！栈道栏杆上那只小松鼠超会营业，快去看看我和它的合照～",
+    hostSpotGreeting: "🐾 Kitty：欢迎来到稻城亚丁三神山！木栈道栏杆上那只小松鼠超会营业，快去看看我和它的合照～",
+    hostResonanceGreeting: "🐾 Kitty：太巧啦你也来过亚丁！栈道栏杆上那只小松鼠超会营业，快去看看我和它的合照～",
     npcPhoto: "./assets/kitty/k-30.jpg?v=4.2.5-release",
     npcCaption: "亚丁木栈道上真实偶遇的贪吃岩松鼠 🐿️",
     palette: {
