@@ -13,8 +13,8 @@ import {
   getSurfaceRadius,
   seededRand,
   placeOnSphere,
-} from "./sphereMath.js?v=5.4.4-wanderer-guest";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.4-wanderer-guest";
+} from "./sphereMath.js?v=5.4.5-prologue-preserve";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.5-prologue-preserve";
 
 export {
   PLANET_RADIUS,

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.4-wanderer-guest";
+import { latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.5-prologue-preserve";
 
 const UP = new THREE.Vector3(0, 1, 0);
 

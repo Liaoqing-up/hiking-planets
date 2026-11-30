@@ -18,7 +18,7 @@ import {
   getSurfaceRadius,
   latLonToUnitVec,
   seededRand,
-} from "./sphereMath.js?v=5.4.4-wanderer-guest";
+} from "./sphereMath.js?v=5.4.5-prologue-preserve";
 
 // 4 阶温暖《小王子》绘本色阶贴图（紫罗兰暮影 → 暖米烛光，NearestFilter 保持微缩山脊利落不发糊！）
 function createCrispToonRamp() {
@@ -876,10 +876,32 @@ function buildAlpineHikerPedestal() {
   roseGroup.quaternion.setFromUnitVectors(UP_VEC, roseDir);
   pedestal.add(roseGroup);
 
-  // 暖金围巾与颈圈现在由 hikerCharacter3D 的 guest/wanderer 形象随身体绑定，避免双层围巾穿模
+  // 扉页保留原有独立围巾与角色造型；3D 降落访问其他星球时才启用旅人围巾
   const scarfRoot = new THREE.Group();
-  scarfRoot.visible = false;
+  const standDir = new THREE.Vector3(-0.08, 0.975, 0.20).normalize();
+  scarfRoot.position.copy(standDir).multiplyScalar(surfaceAt(standDir) + 0.80);
+  const scarfMat = new THREE.MeshToonMaterial({
+    color: "#fbbf24",
+    emissive: "#d97706",
+    emissiveIntensity: 0.18,
+    gradientMap: CRISP_RAMP,
+    side: THREE.DoubleSide,
+  });
+  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.042, 8, 16), scarfMat);
+  collarRing.rotation.x = Math.PI * 0.48;
+  scarfRoot.add(collarRing);
+
   const scarfSegs = [];
+  for (let i = 0; i < 6; i++) {
+    const seg = new THREE.Mesh(
+      new THREE.BoxGeometry(0.15, 0.024, 0.095 - i * 0.006),
+      scarfMat
+    );
+    seg.position.set(-0.12 - i * 0.125, 0.02 + i * 0.022, 0.06 + i * 0.03);
+    scarfRoot.add(seg);
+    scarfSegs.push(seg);
+  }
+  pedestal.add(scarfRoot);
 
   pedestal.position.set(0, -9.85, 5.8);
   return { pedestal, flame, fireLight, roseGroup, foxGroup, scarfSegs, surfaceAt };

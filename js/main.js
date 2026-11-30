@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.4-wanderer-guest";
-import { RESONANCE_LINKS } from "./kittyUniverse.js?v=5.4.4-wanderer-guest";
+import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.5-prologue-preserve";
+import { RESONANCE_LINKS } from "./kittyUniverse.js?v=5.4.5-prologue-preserve";
 import {
   HOST_REGISTRY,
   RESONANCE_CLUSTERS,
@@ -15,7 +15,7 @@ import {
   checkPlanetResonance,
   isLucaCyclingPlanet,
   getUniverseProfile,
-} from "./universeRegistry.js?v=5.4.4-wanderer-guest";
+} from "./universeRegistry.js?v=5.4.5-prologue-preserve";
 import {
   loadSocialState,
   saveSocialState,
@@ -27,18 +27,18 @@ import {
   generateNeighborInviteCardDataUrl,
   encodeReplyLetter,
   decodeReplyLetter,
-} from "./neighborSocial.js?v=5.4.4-wanderer-guest";
-import { sound } from "./audio.js?v=5.4.4-wanderer-guest";
-import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.4-wanderer-guest";
-import { PLANET_RADIUS, latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.4-wanderer-guest";
-import { buildPlanetWorld } from "./planetBuilder3D.js?v=5.4.4-wanderer-guest";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.4-wanderer-guest";
-import { buildPlanetCreature, CREATURE_CATALOG } from "./creatures3D.js?v=5.4.4-wanderer-guest";
-import { createSkyWonders } from "./skyWonders3D.js?v=5.4.4-wanderer-guest";
-import { buildManiCairn3D, loadManiNotes, addManiNote } from "./maniCairn.js?v=5.4.4-wanderer-guest";
-import { generateSummitTicketDataUrl, PLANET_SEAL_TITLE } from "./summitTicket.js?v=5.4.4-wanderer-guest";
-import { applySmartPhotoPosition, savePhotoPan } from "./photoFocus.js?v=5.4.4-wanderer-guest";
-import { buildCampfireRig } from "./campfireRadio.js?v=5.4.4-wanderer-guest";
+} from "./neighborSocial.js?v=5.4.5-prologue-preserve";
+import { sound } from "./audio.js?v=5.4.5-prologue-preserve";
+import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.5-prologue-preserve";
+import { PLANET_RADIUS, latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.5-prologue-preserve";
+import { buildPlanetWorld } from "./planetBuilder3D.js?v=5.4.5-prologue-preserve";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.5-prologue-preserve";
+import { buildPlanetCreature, CREATURE_CATALOG } from "./creatures3D.js?v=5.4.5-prologue-preserve";
+import { createSkyWonders } from "./skyWonders3D.js?v=5.4.5-prologue-preserve";
+import { buildManiCairn3D, loadManiNotes, addManiNote } from "./maniCairn.js?v=5.4.5-prologue-preserve";
+import { generateSummitTicketDataUrl, PLANET_SEAL_TITLE } from "./summitTicket.js?v=5.4.5-prologue-preserve";
+import { applySmartPhotoPosition, savePhotoPan } from "./photoFocus.js?v=5.4.5-prologue-preserve";
+import { buildCampfireRig } from "./campfireRadio.js?v=5.4.5-prologue-preserve";
 import {
   buildHotpotRig,
   encodeFlagToken,
@@ -47,15 +47,15 @@ import {
   savePlantedFlag,
   buildFlagMesh,
   generateDuoFinisherCertDataUrl,
-} from "./trailSocialExtras.js?v=5.4.4-wanderer-guest";
-import { createFootprintTrail } from "./footprints3D.js?v=5.4.4-wanderer-guest";
+} from "./trailSocialExtras.js?v=5.4.5-prologue-preserve";
+import { createFootprintTrail } from "./footprints3D.js?v=5.4.5-prologue-preserve";
 import {
   renderCreaturePortrait,
   capturePhotoWallpaper,
   generateGrandPassportDataUrl,
   generatePostcardBookmarkDataUrl,
-} from "./bestiaryAndExtras.js?v=5.4.4-wanderer-guest";
-import { resolveShareSiteOrigin, normalizeCloudMediaUrl } from "./cloudConfig.js?v=5.4.4-wanderer-guest";
+} from "./bestiaryAndExtras.js?v=5.4.5-prologue-preserve";
+import { resolveShareSiteOrigin, normalizeCloudMediaUrl } from "./cloudConfig.js?v=5.4.5-prologue-preserve";
 import {
   restoreCloudSession,
   getCurrentProfile,
@@ -75,20 +75,20 @@ import {
   postCloudBottleNote,
   fetchCloudPlantedFlags,
   saveCloudPlantedFlag,
-} from "./cloudClient.js?v=5.4.4-wanderer-guest";
+} from "./cloudClient.js?v=5.4.5-prologue-preserve";
 import {
   compressTravelPhoto,
   compressAndUploadPhotos,
   requestPlanetAiInspiration,
-} from "./photoPlanetBuilder.js?v=5.4.4-wanderer-guest";
-import { parseGpxTrackFile } from "./gpxTrackParser.js?v=5.4.4-wanderer-guest";
+} from "./photoPlanetBuilder.js?v=5.4.5-prologue-preserve";
+import { parseGpxTrackFile } from "./gpxTrackParser.js?v=5.4.5-prologue-preserve";
 import {
   createObservatoryController,
   recordVisitedGalaxy,
   markSessionPlanetSeen,
   resetSessionSeenPlanets,
-} from "./starObservatory.js?v=5.4.4-wanderer-guest";
-import { buildPrologueCosmosWorld } from "./prologueCosmos3D.js?v=5.4.4-wanderer-guest";
+} from "./starObservatory.js?v=5.4.5-prologue-preserve";
+import { buildPrologueCosmosWorld } from "./prologueCosmos3D.js?v=5.4.5-prologue-preserve";
 
 const socialState = loadSocialState();
 // 自动清理早期测试「造星工坊」残留在本地缓存里的示例星球「武功山顶」，确保清哥原生 6 星纯净
@@ -763,7 +763,7 @@ function setupPrologueScene() {
   skyPhase = "day";
   isNight = false;
   document.title = "行者的星球 · 山海皆星辰 | TRAILS AMONG THE STARS";
-  hiker.setOutfit("guest");
+  hiker.setOutfit("gold");
   hiker.setCycling(false);
   hiker.root.scale.setScalar(1.22);
   hiker.setHeadlamp(false);

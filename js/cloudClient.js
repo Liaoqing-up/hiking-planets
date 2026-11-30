@@ -16,7 +16,7 @@ import {
   STORAGE_BUCKET_MEDIA,
   SUPABASE_ANON_KEY,
   resolveCloudApiBase,
-} from "./cloudConfig.js?v=5.4.4-wanderer-guest";
+} from "./cloudConfig.js?v=5.4.5-prologue-preserve";
 
 const SESSION_STORAGE_KEY = "hikerstars_auth_session_v1";
 

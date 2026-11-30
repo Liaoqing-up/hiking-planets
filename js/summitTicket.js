@@ -1,5 +1,5 @@
-import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.4-wanderer-guest";
-import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.4-wanderer-guest";
+import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.5-prologue-preserve";
+import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.5-prologue-preserve";
 
 function loadImg(url) {
   return new Promise((resolve) => {
