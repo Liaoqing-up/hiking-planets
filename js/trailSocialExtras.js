@@ -1,8 +1,8 @@
 import * as THREE from "three";
-import { getSurfaceRadius } from "./sphereMath.js?v=5.4.3-strict-host-auth";
-import { drawSiteQrStamp } from "./qrStamp.js?v=5.4.3-strict-host-auth";
-import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.3-strict-host-auth";
-import { computeSmartPhotoCrop, getSavedPhotoPan } from "./photoFocus.js?v=5.4.3-strict-host-auth";
+import { getSurfaceRadius } from "./sphereMath.js?v=5.4.4-wanderer-guest";
+import { drawSiteQrStamp } from "./qrStamp.js?v=5.4.4-wanderer-guest";
+import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.4-wanderer-guest";
+import { computeSmartPhotoCrop, getSavedPhotoPan } from "./photoFocus.js?v=5.4.4-wanderer-guest";
 
 const UP = new THREE.Vector3(0, 1, 0);
 const FLAG_STORAGE_KEY = "hiking_planets_flags_v1";

@@ -1,7 +1,7 @@
-import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.3-strict-host-auth";
-import { CREATURE_CATALOG } from "./creatures3D.js?v=5.4.3-strict-host-auth";
-import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.3-strict-host-auth";
-import { computeSmartPhotoCrop, getSavedPhotoPan } from "./photoFocus.js?v=5.4.3-strict-host-auth";
+import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.4-wanderer-guest";
+import { CREATURE_CATALOG } from "./creatures3D.js?v=5.4.4-wanderer-guest";
+import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.4-wanderer-guest";
+import { computeSmartPhotoCrop, getSavedPhotoPan } from "./photoFocus.js?v=5.4.4-wanderer-guest";
 
 const PORTRAIT_BG = {
   tengger: ["#2e1a12", "#8b4b22"],

@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.3-strict-host-auth";
-import { RESONANCE_LINKS } from "./kittyUniverse.js?v=5.4.3-strict-host-auth";
+import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.4-wanderer-guest";
+import { RESONANCE_LINKS } from "./kittyUniverse.js?v=5.4.4-wanderer-guest";
 import {
   HOST_REGISTRY,
   RESONANCE_CLUSTERS,
@@ -15,7 +15,7 @@ import {
   checkPlanetResonance,
   isLucaCyclingPlanet,
   getUniverseProfile,
-} from "./universeRegistry.js?v=5.4.3-strict-host-auth";
+} from "./universeRegistry.js?v=5.4.4-wanderer-guest";
 import {
   loadSocialState,
   saveSocialState,
@@ -27,18 +27,18 @@ import {
   generateNeighborInviteCardDataUrl,
   encodeReplyLetter,
   decodeReplyLetter,
-} from "./neighborSocial.js?v=5.4.3-strict-host-auth";
-import { sound } from "./audio.js?v=5.4.3-strict-host-auth";
-import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.3-strict-host-auth";
-import { PLANET_RADIUS, latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.3-strict-host-auth";
-import { buildPlanetWorld } from "./planetBuilder3D.js?v=5.4.3-strict-host-auth";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.3-strict-host-auth";
-import { buildPlanetCreature, CREATURE_CATALOG } from "./creatures3D.js?v=5.4.3-strict-host-auth";
-import { createSkyWonders } from "./skyWonders3D.js?v=5.4.3-strict-host-auth";
-import { buildManiCairn3D, loadManiNotes, addManiNote } from "./maniCairn.js?v=5.4.3-strict-host-auth";
-import { generateSummitTicketDataUrl, PLANET_SEAL_TITLE } from "./summitTicket.js?v=5.4.3-strict-host-auth";
-import { applySmartPhotoPosition, savePhotoPan } from "./photoFocus.js?v=5.4.3-strict-host-auth";
-import { buildCampfireRig } from "./campfireRadio.js?v=5.4.3-strict-host-auth";
+} from "./neighborSocial.js?v=5.4.4-wanderer-guest";
+import { sound } from "./audio.js?v=5.4.4-wanderer-guest";
+import { renderPlanetIllustration, renderPostcardScene } from "./planetArt2D.js?v=5.4.4-wanderer-guest";
+import { PLANET_RADIUS, latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.4-wanderer-guest";
+import { buildPlanetWorld } from "./planetBuilder3D.js?v=5.4.4-wanderer-guest";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.4-wanderer-guest";
+import { buildPlanetCreature, CREATURE_CATALOG } from "./creatures3D.js?v=5.4.4-wanderer-guest";
+import { createSkyWonders } from "./skyWonders3D.js?v=5.4.4-wanderer-guest";
+import { buildManiCairn3D, loadManiNotes, addManiNote } from "./maniCairn.js?v=5.4.4-wanderer-guest";
+import { generateSummitTicketDataUrl, PLANET_SEAL_TITLE } from "./summitTicket.js?v=5.4.4-wanderer-guest";
+import { applySmartPhotoPosition, savePhotoPan } from "./photoFocus.js?v=5.4.4-wanderer-guest";
+import { buildCampfireRig } from "./campfireRadio.js?v=5.4.4-wanderer-guest";
 import {
   buildHotpotRig,
   encodeFlagToken,
@@ -47,15 +47,15 @@ import {
   savePlantedFlag,
   buildFlagMesh,
   generateDuoFinisherCertDataUrl,
-} from "./trailSocialExtras.js?v=5.4.3-strict-host-auth";
-import { createFootprintTrail } from "./footprints3D.js?v=5.4.3-strict-host-auth";
+} from "./trailSocialExtras.js?v=5.4.4-wanderer-guest";
+import { createFootprintTrail } from "./footprints3D.js?v=5.4.4-wanderer-guest";
 import {
   renderCreaturePortrait,
   capturePhotoWallpaper,
   generateGrandPassportDataUrl,
   generatePostcardBookmarkDataUrl,
-} from "./bestiaryAndExtras.js?v=5.4.3-strict-host-auth";
-import { resolveShareSiteOrigin, normalizeCloudMediaUrl } from "./cloudConfig.js?v=5.4.3-strict-host-auth";
+} from "./bestiaryAndExtras.js?v=5.4.4-wanderer-guest";
+import { resolveShareSiteOrigin, normalizeCloudMediaUrl } from "./cloudConfig.js?v=5.4.4-wanderer-guest";
 import {
   restoreCloudSession,
   getCurrentProfile,
@@ -75,20 +75,20 @@ import {
   postCloudBottleNote,
   fetchCloudPlantedFlags,
   saveCloudPlantedFlag,
-} from "./cloudClient.js?v=5.4.3-strict-host-auth";
+} from "./cloudClient.js?v=5.4.4-wanderer-guest";
 import {
   compressTravelPhoto,
   compressAndUploadPhotos,
   requestPlanetAiInspiration,
-} from "./photoPlanetBuilder.js?v=5.4.3-strict-host-auth";
-import { parseGpxTrackFile } from "./gpxTrackParser.js?v=5.4.3-strict-host-auth";
+} from "./photoPlanetBuilder.js?v=5.4.4-wanderer-guest";
+import { parseGpxTrackFile } from "./gpxTrackParser.js?v=5.4.4-wanderer-guest";
 import {
   createObservatoryController,
   recordVisitedGalaxy,
   markSessionPlanetSeen,
   resetSessionSeenPlanets,
-} from "./starObservatory.js?v=5.4.3-strict-host-auth";
-import { buildPrologueCosmosWorld } from "./prologueCosmos3D.js?v=5.4.3-strict-host-auth";
+} from "./starObservatory.js?v=5.4.4-wanderer-guest";
+import { buildPrologueCosmosWorld } from "./prologueCosmos3D.js?v=5.4.4-wanderer-guest";
 
 const socialState = loadSocialState();
 // 自动清理早期测试「造星工坊」残留在本地缓存里的示例星球「武功山顶」，确保清哥原生 6 星纯净
@@ -763,7 +763,7 @@ function setupPrologueScene() {
   skyPhase = "day";
   isNight = false;
   document.title = "行者的星球 · 山海皆星辰 | TRAILS AMONG THE STARS";
-  hiker.setOutfit("gold");
+  hiker.setOutfit("guest");
   hiker.setCycling(false);
   hiker.root.scale.setScalar(1.22);
   hiker.setHeadlamp(false);
@@ -1284,7 +1284,7 @@ function enterPlanet(idx) {
       : Boolean(p.ownerHandle && p.ownerHandle === myProf.handle)
     : false;
   // 已登录行者穿自己护照选定的冲锋衣配色；未登录游客穿清爽远行装或路线主题装
-  const hostOutfit = isLogged && myProf?.outfit ? myProf.outfit : p.id;
+  const hostOutfit = isLogged && myProf?.outfit ? myProf.outfit : "guest";
   hiker.setOutfit(hostOutfit);
   // 「银河与日落八分钟」默认开启紫金暮色；「麝香洞·地心宇宙」默认进入幽蓝地心星夜并点亮探洞头灯！
   if (p.id === "kitty-sunset") {
@@ -5053,10 +5053,10 @@ function refreshPassportBadgesUI() {
   const mapBtn = document.getElementById("btn-open-passport-map");
   if (titleBtn) {
     titleBtn.classList.toggle("logged-in", logged);
-    titleBtn.textContent = logged ? `${prof.avatar_icon || "🪪"} ${prof.display_name}` : "🪪 行者护照";
+    titleBtn.textContent = logged ? `${prof.avatar_icon || "🪪"} ${prof.display_name}` : "🧭 行者护照";
   }
   if (mapBtn) {
-    mapBtn.textContent = logged ? `${prof.avatar_icon || "🪪"} @${prof.handle}` : "🪪 行者护照";
+    mapBtn.textContent = logged ? `${prof.avatar_icon || "🪪"} @${prof.handle}` : "🧭 行者护照";
   }
   const profView = document.getElementById("passport-profile-view");
   const authView = document.getElementById("passport-auth-view");

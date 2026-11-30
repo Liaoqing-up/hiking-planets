@@ -16,7 +16,7 @@ import {
   STORAGE_BUCKET_MEDIA,
   SUPABASE_ANON_KEY,
   resolveCloudApiBase,
-} from "./cloudConfig.js?v=5.4.3-strict-host-auth";
+} from "./cloudConfig.js?v=5.4.4-wanderer-guest";
 
 const SESSION_STORAGE_KEY = "hikerstars_auth_session_v1";
 

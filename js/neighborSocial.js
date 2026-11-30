@@ -12,9 +12,9 @@ import {
   latLonToUnitVec,
   getSurfaceRadius,
   registerGuestTerrain,
-} from "./sphereMath.js?v=5.4.3-strict-host-auth";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.3-strict-host-auth";
-import { drawSiteQrStamp, drawPostmarkSeal } from "./qrStamp.js?v=5.4.3-strict-host-auth";
+} from "./sphereMath.js?v=5.4.4-wanderer-guest";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.4-wanderer-guest";
+import { drawSiteQrStamp, drawPostmarkSeal } from "./qrStamp.js?v=5.4.4-wanderer-guest";
 
 const UP = new THREE.Vector3(0, 1, 0);
 const SOCIAL_STORAGE_KEY = "hiking_planets_neighbor_social_v4";

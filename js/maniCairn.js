@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.3-strict-host-auth";
+import { latLonToUnitVec, getSurfaceRadius } from "./sphereMath.js?v=5.4.4-wanderer-guest";
 
 const SEED_NOTES = {
   tengger: [

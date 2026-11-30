@@ -3,7 +3,7 @@
  * 从 planetBuilder3D.js 独立拆出，职责单一且无循环依赖
  */
 import * as THREE from "three";
-import { STORYBOOK_GRAD } from "./sphereMath.js?v=5.4.3-strict-host-auth";
+import { STORYBOOK_GRAD } from "./sphereMath.js?v=5.4.4-wanderer-guest";
 
 export function buildHikerCharacter() {
   // 复刻腾格里沙漠照造型：酒红冲锋衣 + 深灰宽檐渔夫帽 + 亮橙红镀膜大风镜 + 护脸面罩 + 双小辫女生 + 银灰蛋巢垫毛球重装包
@@ -510,6 +510,180 @@ export function buildHikerCharacter() {
   const leftBraid = makeBraid(-1);
   const rightBraid = makeBraid(1);
 
+  // 🧭 远方旅人（游客默认形象 / 观星漫游装）：燕麦米宽檐观星帽（靛蓝帽带+四角北极星徽+双色羽翎+黄铜观星镜）+ 栗色短发星眸微笑 + 《小王子》随风飘扬暖金长围巾 + 羊皮星图卷轴与摇曳暖光小提灯
+  const explorerHatGroup = new THREE.Group();
+  const hatRibbonMat = toon("#312e81");
+  const brassMat = new THREE.MeshStandardMaterial({ color: "#d97706", metalness: 0.62, roughness: 0.3 });
+  const starGlassMat = new THREE.MeshStandardMaterial({
+    color: "#38bdf8",
+    emissive: "#0284c7",
+    emissiveIntensity: 0.38,
+    metalness: 0.55,
+    roughness: 0.16,
+  });
+  const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.153, 0.158, 0.028, 20), hatRibbonMat);
+  hatBand.position.y = 0.846;
+  explorerHatGroup.add(hatBand);
+
+  // 推在帽冠正上方的复古黄铜双圆框观星镜
+  [-1, 1].forEach((s) => {
+    const gogPivot = new THREE.Group();
+    gogPivot.position.set(s * 0.05, 0.882, 0.136);
+    gogPivot.rotation.set(-0.14, s * 0.3, 0);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.0065, 8, 16), brassMat);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.008, 14), starGlassMat);
+    glass.rotation.x = Math.PI / 2;
+    gogPivot.add(rim, glass);
+    explorerHatGroup.add(gogPivot);
+  });
+  const brassBridge = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.008, 0.01), brassMat);
+  brassBridge.position.set(0, 0.884, 0.148);
+  explorerHatGroup.add(brassBridge);
+
+  // 帽带左侧闪耀的四角金星徽章 (✦)
+  const starPinGroup = new THREE.Group();
+  starPinGroup.position.set(-0.122, 0.856, 0.1);
+  starPinGroup.rotation.y = -0.72;
+  const starPinMat = new THREE.MeshBasicMaterial({ color: "#fbbf24" });
+  const rayV = new THREE.Mesh(new THREE.OctahedronGeometry(0.024, 0), starPinMat);
+  rayV.scale.set(0.38, 1.32, 0.28);
+  const rayH = new THREE.Mesh(new THREE.OctahedronGeometry(0.024, 0), starPinMat);
+  rayH.scale.set(1.32, 0.38, 0.28);
+  starPinGroup.add(rayV, rayH);
+  explorerHatGroup.add(starPinGroup);
+
+  // 帽带右侧斜插的双色漫游者羽翎（琥珀金羽身 + 奶白羽尖）
+  const featherGroup = new THREE.Group();
+  featherGroup.position.set(0.146, 0.892, -0.018);
+  featherGroup.rotation.set(-0.3, 0.16, -0.34);
+  const featherLower = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.1, 6), toon("#f59e0b"));
+  featherLower.position.y = 0.01;
+  const featherTip = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.072, 6), toon("#fef3c7"));
+  featherTip.position.y = 0.052;
+  const featherQuill = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0025, 0.14, 5), brassMat);
+  featherQuill.position.y = 0.012;
+  featherGroup.add(featherLower, featherTip, featherQuill);
+  explorerHatGroup.add(featherGroup);
+  explorerHatGroup.visible = false;
+  bodyPivot.add(explorerHatGroup);
+
+  // 中性亲切绘本旅人面容与微卷栗色短发（不限男女，任何游客一眼代入）
+  const wandererFaceGroup = new THREE.Group();
+  const chestnutHairMat = toon("#523928");
+  [[-0.052, 0.806, 0.132, 0.24], [0.004, 0.81, 0.138, -0.1], [0.054, 0.806, 0.132, -0.24]].forEach(([bx, by, bz, rz]) => {
+    const bang = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.054, 6), chestnutHairMat);
+    bang.rotation.set(Math.PI * 0.88, 0, rz);
+    bang.position.set(bx, by, bz);
+    wandererFaceGroup.add(bang);
+  });
+  const napeBob = new THREE.Mesh(new THREE.SphereGeometry(0.112, 12, 8), chestnutHairMat);
+  napeBob.scale.set(1.16, 0.56, 0.78);
+  napeBob.position.set(0, 0.682, -0.064);
+  wandererFaceGroup.add(napeBob);
+  [-1, 1].forEach((s) => {
+    const sideLock = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 7), chestnutHairMat);
+    sideLock.scale.set(0.62, 1.35, 0.85);
+    sideLock.position.set(s * 0.132, 0.742, 0.036);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.009, 0.012), chestnutHairMat);
+    brow.position.set(s * 0.046, 0.774, 0.134);
+    brow.rotation.set(0, s * 0.18, -s * 0.08);
+    const wEye = new THREE.Mesh(new THREE.SphereGeometry(0.0165, 8, 8), toon("#1f1a17"));
+    wEye.scale.set(0.95, 1.08, 0.55);
+    wEye.position.set(s * 0.046, 0.744, 0.136);
+    const wSpark = new THREE.Mesh(new THREE.SphereGeometry(0.0058, 6, 6), new THREE.MeshBasicMaterial({ color: "#ffffff" }));
+    wSpark.position.set(s * 0.041, 0.75, 0.144);
+    wandererFaceGroup.add(sideLock, brow, wEye, wSpark);
+  });
+  const wNose = new THREE.Mesh(new THREE.SphereGeometry(0.011, 7, 6), toon("#eab696"));
+  wNose.position.set(0, 0.726, 0.145);
+  const wSmile = new THREE.Mesh(
+    new THREE.TorusGeometry(0.024, 0.0055, 6, 12, Math.PI),
+    new THREE.MeshBasicMaterial({ color: "#b45346" })
+  );
+  wSmile.rotation.z = Math.PI;
+  wSmile.position.set(0, 0.708, 0.136);
+  wandererFaceGroup.add(wNose, wSmile);
+  wandererFaceGroup.visible = false;
+  bodyPivot.add(wandererFaceGroup);
+
+  // 《小王子》标志性随风飘扬的暖金针织长围巾（绑定角色颈部，随步伐与微风灵动起伏！）
+  const wandererScarfGroup = new THREE.Group();
+  const scarfGoldMat = toon("#fbbf24");
+  const scarfTipMat = toon("#f59e0b");
+  const scarfNeckRing = new THREE.Mesh(new THREE.TorusGeometry(0.124, 0.038, 10, 20), scarfGoldMat);
+  scarfNeckRing.rotation.x = Math.PI / 2;
+  scarfNeckRing.position.set(0, 0.638, 0.006);
+  const scarfFrontKnot = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.095, 0.034), scarfGoldMat);
+  scarfFrontKnot.position.set(-0.056, 0.584, 0.15);
+  scarfFrontKnot.rotation.set(-0.18, -0.22, 0.18);
+  const scarfFrontFringe = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.024, 0.03), scarfTipMat);
+  scarfFrontFringe.position.set(-0.064, 0.532, 0.16);
+  scarfFrontFringe.rotation.set(-0.18, -0.22, 0.18);
+  wandererScarfGroup.add(scarfNeckRing, scarfFrontKnot, scarfFrontFringe);
+
+  const scarfTailSegs = [];
+  for (let i = 0; i < 5; i++) {
+    const isLast = i === 4;
+    const seg = new THREE.Mesh(
+      new THREE.BoxGeometry(0.105, 0.022, 0.078 - i * 0.006),
+      isLast ? scarfTipMat : scarfGoldMat
+    );
+    seg.position.set(-0.135 - i * 0.042, 0.618 - i * 0.022, -0.075 - i * 0.068);
+    seg.rotation.set(0.12, 0.52, -0.14);
+    wandererScarfGroup.add(seg);
+    scarfTailSegs.push({
+      mesh: seg,
+      baseX: seg.position.x,
+      baseY: seg.position.y,
+      baseZ: seg.position.z,
+    });
+  }
+  wandererScarfGroup.visible = false;
+  bodyPivot.add(wandererScarfGroup);
+
+  // 旅人帆布包顶绑羊皮星图卷轴 + 侧面随步伐摇曳的暖光微缩露营星灯
+  const wandererPackExtras = new THREE.Group();
+  const scrollGroup = new THREE.Group();
+  scrollGroup.position.set(0, 0.625, -0.142);
+  const scrollBody = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.246, 12), toon("#f7edd9"));
+  scrollBody.rotation.z = Math.PI / 2;
+  const scrollCore = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.252, 10), toon("#b45309"));
+  scrollCore.rotation.z = Math.PI / 2;
+  scrollGroup.add(scrollBody, scrollCore);
+  [-0.066, 0.066].forEach((sx) => {
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.0065, 6, 14), toon("#5c3d28"));
+    strap.rotation.y = Math.PI / 2;
+    strap.position.x = sx;
+    scrollGroup.add(strap);
+  });
+  const scrollSeal = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 6), new THREE.MeshBasicMaterial({ color: "#dc2626" }));
+  scrollSeal.position.set(0, 0.012, -0.032);
+  scrollGroup.add(scrollSeal);
+
+  const wandererLanternPivot = new THREE.Group();
+  wandererLanternPivot.position.set(0.128, 0.525, -0.155);
+  const lanternBail = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.004, 6, 10), brassMat);
+  lanternBail.position.y = -0.012;
+  const lanternRoof = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.028, 8), brassMat);
+  lanternRoof.position.y = -0.034;
+  const lanternCore = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.021, 0.019, 0.044, 10),
+    new THREE.MeshBasicMaterial({ color: "#fef08a" })
+  );
+  lanternCore.position.y = -0.064;
+  const lanternGlow = new THREE.Mesh(
+    new THREE.SphereGeometry(0.042, 10, 8),
+    new THREE.MeshBasicMaterial({ color: "#fbbf24", transparent: true, opacity: 0.3 })
+  );
+  lanternGlow.position.y = -0.064;
+  const lanternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.023, 0.012, 8), brassMat);
+  lanternBase.position.y = -0.09;
+  wandererLanternPivot.add(lanternBail, lanternRoof, lanternCore, lanternGlow, lanternBase);
+
+  wandererPackExtras.add(scrollGroup, wandererLanternPivot);
+  wandererPackExtras.visible = false;
+  packGroup.add(wandererPackExtras);
+
   // 户外头灯（星夜模式亮起照亮前路）
   const lampLens = new THREE.Mesh(
     new THREE.SphereGeometry(0.036, 8, 8),
@@ -661,6 +835,15 @@ export function buildHikerCharacter() {
       hatType: "helmet", hatColor: "#e2e8f0", mask: false, heavyGear: false, gaiter: "#f8fafc", duck: false, isLucaBoy: true,
     },
     // 行者护照四大自选 3D 装扮配色（与注册/预览铭牌 100% 对应）
+    // guest 仅用于未登录访客；wanderer 是注册后可自选的星尘漫游装
+    guest: {
+      jacket: "#4a5ea8", zip: "#fef3c7", pants: "#374151", pack: "#b45309", visor: "#38bdf8",
+      hatType: "explorer", hatColor: "#f5efe0", mask: false, heavyGear: false, gaiter: null, duck: false,
+    },
+    wanderer: {
+      jacket: "#2d6a4f", zip: "#fef3c7", pants: "#374151", pack: "#b45309", visor: "#38bdf8",
+      hatType: "explorer", hatColor: "#f5efe0", mask: false, heavyGear: false, gaiter: null, duck: false,
+    },
     gold: {
       jacket: "#d97706", zip: "#fef3c7", pants: "#2c3240", pack: "#275248", visor: "#ff551a",
       hatType: "beanie", hatColor: "#f5b829", cuffColor: "#e6a81c", earColor: "#a85518", browColor: "#fffbeb",
@@ -700,21 +883,26 @@ export function buildHikerCharacter() {
     chest.scale.set(isBoy ? 1.12 : 1, 1, isBoy ? 1.04 : 1);
     hemSkirt.scale.set(isBoy ? 0.86 : 1, 1, isBoy ? 0.88 : 1);
 
-    const isBrimmed = cfg.hatType === "wide" || cfg.hatType === "bucket";
+    const isExplorer = cfg.hatType === "explorer";
+    const isBrimmed = cfg.hatType === "wide" || cfg.hatType === "bucket" || isExplorer;
     hatBrim.visible = isBrimmed;
     hatCrown.visible = isBrimmed;
-    const brimScale = cfg.hatType === "bucket" ? 0.76 : 1.0;
+    const brimScale = cfg.hatType === "bucket" ? 0.76 : isExplorer ? 0.86 : 1.0;
     hatBrim.scale.set(brimScale, 1, brimScale);
     beanieGroup.visible = cfg.hatType === "beanie";
+    explorerHatGroup.visible = isExplorer;
+    wandererFaceGroup.visible = isExplorer;
+    wandererScarfGroup.visible = isExplorer;
+    wandererPackExtras.visible = isExplorer;
     lucaHelmetGroup.visible = cfg.hatType === "helmet";
     lucaBoyGroup.visible = isBoy;
-    leftBraid.visible = !isBoy;
-    rightBraid.visible = !isBoy;
-    blushL.visible = !isBoy;
-    blushR.visible = !isBoy;
-    redCharm.visible = !isBoy;
+    leftBraid.visible = !isBoy && !isExplorer;
+    rightBraid.visible = !isBoy && !isExplorer;
+    blushL.visible = !isBoy && !isExplorer;
+    blushR.visible = !isBoy && !isExplorer;
+    redCharm.visible = !isBoy && !isExplorer;
 
-    const isPuppyStyle = !cfg.catEars && !cfg.sheepEars;
+    const isPuppyStyle = !cfg.catEars && !cfg.sheepEars && !isExplorer;
     puppyEarsGroup.visible = isPuppyStyle;
     catEarsGroup.visible = Boolean(cfg.catEars);
     sheepEarsGroup.visible = Boolean(cfg.sheepEars);
@@ -732,13 +920,13 @@ export function buildHikerCharacter() {
     }
 
     faceMask.visible = cfg.mask;
-    gogglesFrame.visible = !isBoy;
-    goggles.visible = !isBoy;
+    gogglesFrame.visible = !isBoy && !isExplorer;
+    goggles.visible = !isBoy && !isExplorer;
     leftPole.visible = !isBoy && !isSitting;
     rightPole.visible = !isBoy && !isSitting;
     eggPad.visible = cfg.heavyGear;
     pomPom.visible = cfg.heavyGear;
-    pack.scale.set(isBoy ? 0.62 : 1, cfg.heavyGear ? 1 : isBoy ? 0.66 : 0.78, cfg.heavyGear ? 1 : isBoy ? 0.52 : 0.8);
+    pack.scale.set(isBoy ? 0.62 : isExplorer ? 0.84 : 1, cfg.heavyGear ? 1 : isBoy ? 0.66 : isExplorer ? 0.82 : 0.78, cfg.heavyGear ? 1 : isBoy ? 0.52 : isExplorer ? 0.84 : 0.8);
     duckCharm.visible = Boolean(cfg.duck);
 
     if (cfg.gaiter) {
@@ -841,12 +1029,15 @@ export function buildHikerCharacter() {
         packGroup.rotation.set(0.24, 0.55, 0.14);
         leftLeg.position.set(-0.076, 0.16, 0);
         rightLeg.position.set(0.076, 0.16, 0);
-        // 拉下防晒面罩，将镀膜大风镜轻松推上额头帽檐
+        // 拉下面罩；旅人观星帽的黄铜镜始终留在帽带上
         faceMask.visible = false;
-        gogglesFrame.position.set(0, 0.805, 0.115);
-        gogglesFrame.rotation.x = -0.28;
-        goggles.position.set(0, 0.805, 0.12);
-        goggles.rotation.x = -0.28;
+        // 旅人观星帽的黄铜镜始终留在帽带上
+        if (OUTFITS[currentOutfitId]?.hatType !== "explorer") {
+          gogglesFrame.position.set(0, 0.805, 0.115);
+          gogglesFrame.rotation.x = -0.28;
+          goggles.position.set(0, 0.805, 0.12);
+          goggles.rotation.x = -0.28;
+        }
       } else {
         packGroup.position.set(0, 0, 0);
         packGroup.rotation.set(0, 0, 0);
@@ -866,6 +1057,13 @@ export function buildHikerCharacter() {
       headLight.intensity = on ? 4.6 : 0;
     },
     update(dt, elapsed, speedRatio = 0) {
+      const wandererWind = Math.sin(elapsed * 3.4) * 0.035;
+      scarfTailSegs.forEach(({ mesh, baseX, baseY, baseZ }, idx) => {
+        const wave = Math.sin(elapsed * 3.2 + idx * 0.7) * (0.008 + speedRatio * 0.006) * (idx + 1) / 5;
+        mesh.position.set(baseX + wave * 0.5, baseY + wave, baseZ);
+        mesh.rotation.z = -0.14 + wave * 4;
+      });
+      wandererLanternPivot.rotation.z = wandererWind;
       if (isSitting) {
         // 坐在营地圆木桩上，卸包伸手向篝火取暖、轻晃双脚与辫子
         bodyPivot.position.y = -0.09;

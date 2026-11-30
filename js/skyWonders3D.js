@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { getSurfaceRadius, PLANET_RADIUS } from "./sphereMath.js?v=5.4.3-strict-host-auth";
+import { getSurfaceRadius, PLANET_RADIUS } from "./sphereMath.js?v=5.4.4-wanderer-guest";
 
 function drawPlanetLabelCanvas(canvas, text, progressStr = "", isCleared = false) {
   const ctx = canvas.getContext("2d");

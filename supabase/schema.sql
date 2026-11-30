@@ -10,7 +10,7 @@ create table if not exists public.profiles (
   display_name text not null default '山海行者',
   avatar_icon text not null default '🪐',
   bio_poem text not null default '把走过的每一段山海，都凝成了一颗发光的星球。',
-  outfit text not null default 'mine-host',
+  outfit text not null default 'wanderer',
   legacy_role text check (legacy_role in ('mine', 'kitty', 'miemie', 'luca')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

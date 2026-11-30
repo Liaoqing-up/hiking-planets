@@ -1,4 +1,4 @@
-const CACHE_NAME = "hikerplanets-v5.4.3-strict-host-auth";
+const CACHE_NAME = "hikerplanets-v5.4.4-wanderer-guest";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
