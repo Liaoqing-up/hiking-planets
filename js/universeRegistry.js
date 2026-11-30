@@ -5,11 +5,11 @@
  */
 
 import * as THREE from "three";
-import { PLANETS as MY_PLANETS } from "./data.js?v=5.3.5-hikerstars-domain";
-import { KITTY_PLANETS, NEIGHBOR_PROFILES } from "./kittyUniverse.js?v=5.3.5-hikerstars-domain";
-import { MIEMIE_PLANETS } from "./miemieUniverse.js?v=5.3.5-hikerstars-domain";
-import { LUCA_PLANETS } from "./lucaUniverse.js?v=5.3.5-hikerstars-domain";
-import { latLonToUnitVec } from "./sphereMath.js?v=5.3.5-hikerstars-domain";
+import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.1-little-prince";
+import { KITTY_PLANETS, NEIGHBOR_PROFILES } from "./kittyUniverse.js?v=5.4.1-little-prince";
+import { MIEMIE_PLANETS } from "./miemieUniverse.js?v=5.4.1-little-prince";
+import { LUCA_PLANETS } from "./lucaUniverse.js?v=5.4.1-little-prince";
+import { latLonToUnitVec } from "./sphereMath.js?v=5.4.1-little-prince";
 
 export const VALID_HOST_ROLES = ["mine", "kitty", "miemie", "luca"];
 

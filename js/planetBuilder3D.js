@@ -13,8 +13,8 @@ import {
   getSurfaceRadius,
   seededRand,
   placeOnSphere,
-} from "./sphereMath.js?v=5.3.5-hikerstars-domain";
-import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.3.5-hikerstars-domain";
+} from "./sphereMath.js?v=5.4.1-little-prince";
+import { buildHikerCharacter } from "./hikerCharacter3D.js?v=5.4.1-little-prince";
 
 export {
   PLANET_RADIUS,
@@ -471,7 +471,7 @@ export function buildPlanetWorld(planetConfig, discoveredSet = new Set()) {
     cctx.fillStyle = "#b86b35";
     cctx.fillRect(0, 0, 256, 128);
     cctx.fillStyle = "#1e1a18";
-    cctx.font = "bold 32px 'Songti SC', sans-serif";
+    cctx.font = "bold 32px 'LXGW WenKai Screen', 'Kaiti SC', serif";
     cctx.textAlign = "center";
     cctx.fillText("沙 漠 邮 局", 128, 44);
     [42, 108, 174].forEach((wx) => {
@@ -686,7 +686,7 @@ export function buildPlanetWorld(planetConfig, discoveredSet = new Set()) {
     mctx.fillStyle = "#ffffff";
     mctx.fillRect(14, 24, 100, 130);
     mctx.fillStyle = "#1e293b";
-    mctx.font = "bold 28px sans-serif";
+    mctx.font = "bold 28px 'LXGW WenKai Screen', 'Kaiti SC', serif";
     mctx.textAlign = "center";
     mctx.fillText("M042", 64, 126);
     mctx.fillText("🚶", 64, 76);
@@ -1008,7 +1008,7 @@ export function buildPlanetWorld(planetConfig, discoveredSet = new Set()) {
     x.fillStyle = bgHex;
     x.fillRect(0, 0, 160, 80);
     x.fillStyle = fgHex;
-    x.font = "bold 28px 'Kaiti SC', sans-serif";
+    x.font = "bold 28px 'LXGW WenKai Screen', 'Kaiti SC', serif";
     x.textAlign = "center";
     x.textBaseline = "middle";
     x.fillText(text, 80, 42);

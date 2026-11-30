@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { getSurfaceRadius, PLANET_RADIUS } from "./sphereMath.js?v=5.3.5-hikerstars-domain";
+import { getSurfaceRadius, PLANET_RADIUS } from "./sphereMath.js?v=5.4.1-little-prince";
 
 const POOL_SIZE = 34;
 const RIPPLE_POOL_SIZE = 14;

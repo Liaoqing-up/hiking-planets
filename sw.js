@@ -1,4 +1,4 @@
-const CACHE_NAME = "hikerplanets-v5.3.5-hikerstars-domain";
+const CACHE_NAME = "hikerplanets-v5.4.1-little-prince";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

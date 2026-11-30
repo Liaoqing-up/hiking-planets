@@ -18,15 +18,15 @@ import {
   getSurfaceRadius,
   latLonToUnitVec,
   seededRand,
-} from "./sphereMath.js?v=5.3.5-hikerstars-domain";
+} from "./sphereMath.js?v=5.4.1-little-prince";
 
-// 4 阶高对比度清透绘本色阶贴图（NearestFilter 让微缩星球的山脊明暗交界线干净利落不发糊！）
+// 4 阶温暖《小王子》绘本色阶贴图（紫罗兰暮影 → 暖米烛光，NearestFilter 保持微缩山脊利落不发糊！）
 function createCrispToonRamp() {
   const data = new Uint8Array([
-    68, 76, 104, 255,
-    126, 134, 158, 255,
-    204, 206, 214, 255,
-    255, 252, 245, 255,
+    86, 74, 114, 255,
+    152, 138, 168, 255,
+    228, 216, 198, 255,
+    255, 250, 238, 255,
   ]);
   const tex = new THREE.DataTexture(data, 4, 1, THREE.RGBAFormat);
   tex.minFilter = THREE.NearestFilter;
@@ -36,7 +36,112 @@ function createCrispToonRamp() {
 }
 const CRISP_RAMP = createCrispToonRamp();
 
-function createUnchartedAstrolabeDisc(armHex = "#8bb0e8") {
+// 远景水彩天鹅绒夜幕与地平线暖杏晨曦（置于 z = -28 最底层，绝不遮挡或雾化前景微缩星球！）
+function createStorybookSkyBackdrop() {
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 512;
+  const ctx = cv.getContext("2d");
+
+  const bg = ctx.createLinearGradient(0, 0, 0, 512);
+  bg.addColorStop(0.0, "#0c132c");
+  bg.addColorStop(0.45, "#162044");
+  bg.addColorStop(0.76, "#272752");
+  bg.addColorStop(0.93, "#493759");
+  bg.addColorStop(1.0, "#6e4c5b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // 地平线正中央（B-612 小星球背后）柔和的暖金玫瑰晨曦晕染
+  const dawn = ctx.createRadialGradient(256, 456, 12, 256, 448, 250);
+  dawn.addColorStop(0.0, "rgba(252, 211, 132, 0.36)");
+  dawn.addColorStop(0.38, "rgba(240, 168, 122, 0.18)");
+  dawn.addColorStop(0.72, "rgba(148, 108, 152, 0.06)");
+  dawn.addColorStop(1.0, "rgba(22, 32, 68, 0)");
+  ctx.fillStyle = dawn;
+  ctx.fillRect(0, 0, 512, 512);
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(96, 56),
+    new THREE.MeshBasicMaterial({ map: tex, depthWrite: false })
+  );
+  plane.position.set(0, 1.5, -28);
+  plane.renderOrder = -10;
+  return plane;
+}
+
+// 《小王子》手绘立体四角金星（✦）与弯弯暖金新月挂饰
+function createFourPointStarShape(outerR = 0.28, innerR = 0.085) {
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const r = i % 2 === 0 ? outerR : innerR;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  return new THREE.ShapeGeometry(shape);
+}
+
+function buildStorybookCrescentMoon() {
+  const moonWrap = new THREE.Group();
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 512;
+  const ctx = cv.getContext("2d");
+
+  // 柔和暖金光晕
+  const glow = ctx.createRadialGradient(246, 246, 30, 246, 246, 230);
+  glow.addColorStop(0, "rgba(255, 238, 178, 0.42)");
+  glow.addColorStop(0.55, "rgba(248, 206, 118, 0.12)");
+  glow.addColorStop(1, "rgba(248, 206, 118, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // 手绘奶油金弯月剪影
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(248, 248, 138, 0, Math.PI * 2);
+  ctx.fillStyle = "#fce49c";
+  ctx.fill();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.beginPath();
+  ctx.arc(304, 214, 124, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // 月尖垂挂金色细丝与小星星
+  ctx.strokeStyle = "rgba(252, 228, 156, 0.72)";
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(212, 366);
+  ctx.lineTo(212, 438);
+  ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const moonMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.5, 3.5),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+  );
+  moonWrap.add(moonMesh);
+
+  const danglingStar = new THREE.Mesh(
+    createFourPointStarShape(0.18, 0.055),
+    new THREE.MeshBasicMaterial({ color: "#fff0b8", side: THREE.DoubleSide })
+  );
+  danglingStar.position.set(-0.26, -1.32, 0.05);
+  moonWrap.add(danglingStar);
+  moonWrap.position.set(-14.6, 5.55, -11.2);
+  return { moonWrap, danglingStar };
+}
+
+function createUnchartedAstrolabeDisc(armHex = "#f6c982") {
   const cv = document.createElement("canvas");
   cv.width = 1024;
   cv.height = 1024;
@@ -44,55 +149,54 @@ function createUnchartedAstrolabeDisc(armHex = "#8bb0e8") {
   const cx = 512;
   const cy = 512;
 
-  // 极克制的中心微光，避免泛白发雾
   const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 380);
-  coreGrad.addColorStop(0, "rgba(255, 240, 195, 0.28)");
-  coreGrad.addColorStop(0.28, "rgba(240, 199, 104, 0.10)");
-  coreGrad.addColorStop(0.65, "rgba(56, 88, 148, 0.05)");
-  coreGrad.addColorStop(1, "rgba(10, 18, 40, 0)");
+  coreGrad.addColorStop(0, "rgba(255, 242, 198, 0.34)");
+  coreGrad.addColorStop(0.32, "rgba(244, 196, 118, 0.13)");
+  coreGrad.addColorStop(0.68, "rgba(168, 124, 158, 0.05)");
+  coreGrad.addColorStop(1, "rgba(12, 19, 44, 0)");
   ctx.fillStyle = coreGrad;
   ctx.fillRect(0, 0, 1024, 1024);
 
-  // 1024px 超清古典鎏金同心轨道环
-  [112, 210, 316, 424].forEach((r, idx) => {
+  // 手绘金色虚线星轨环（去除冰冷雷达刻度，改为柔和绘本圆环与四角星点缀）
+  [118, 224, 336].forEach((r, idx) => {
     ctx.save();
     ctx.beginPath();
-    ctx.setLineDash(idx % 2 === 0 ? [18, 14] : [6, 16]);
-    ctx.strokeStyle = `rgba(245, 208, 118, ${0.62 - idx * 0.1})`;
-    ctx.lineWidth = idx === 0 ? 3.0 : 2.2;
+    ctx.setLineDash(idx % 2 === 0 ? [14, 16] : [5, 15]);
+    ctx.strokeStyle = `rgba(248, 214, 136, ${0.56 - idx * 0.12})`;
+    ctx.lineWidth = idx === 0 ? 2.8 : 2.0;
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
   });
 
-  // 48 道精密古星盘刻度线
+  // 中心手绘四角金星（✦）
   ctx.save();
-  ctx.strokeStyle = "rgba(245, 208, 118, 0.48)";
-  ctx.lineWidth = 2.0;
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2;
-    const r0 = i % 4 === 0 ? 298 : 308;
-    const r1 = i % 4 === 0 ? 334 : 324;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-    ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-    ctx.stroke();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = "#fff2c2";
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const rr = i % 2 === 0 ? 28 : 8;
+    if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
   }
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
 
-  // 双旋臂锐利星芒粒子点
+  // 温暖香槟金与蜜桃粉手绘旋臂星尘
   for (let arm = 0; arm < 2; arm++) {
     const base = arm * Math.PI;
-    for (let s = 0; s < 160; s++) {
-      const t = s / 160;
-      const a = base + t * Math.PI * 2.4;
-      const rad = 34 + t * 425;
-      const px = cx + Math.cos(a) * rad + Math.sin(s * 1.9) * 11;
-      const py = cy + Math.sin(a) * rad + Math.cos(s * 1.6) * 11;
-      const pr = (1 - t * 0.45) * (s % 6 === 0 ? 5.6 : 3.0);
+    for (let s = 0; s < 150; s++) {
+      const t = s / 150;
+      const a = base + t * Math.PI * 2.3;
+      const rad = 38 + t * 415;
+      const px = cx + Math.cos(a) * rad + Math.sin(s * 1.9) * 12;
+      const py = cy + Math.sin(a) * rad + Math.cos(s * 1.6) * 12;
+      const pr = (1 - t * 0.42) * (s % 6 === 0 ? 6.0 : 3.2);
       ctx.beginPath();
-      ctx.fillStyle = s % 4 === 0 ? "#ffefc2" : armHex;
-      ctx.globalAlpha = (1 - t * 0.65) * 0.85;
+      ctx.fillStyle = s % 3 === 0 ? "#fff1c6" : armHex;
+      ctx.globalAlpha = (1 - t * 0.62) * 0.88;
       ctx.arc(px, py, pr, 0, Math.PI * 2);
       ctx.fill();
     }
@@ -105,44 +209,83 @@ function createUnchartedAstrolabeDisc(armHex = "#8bb0e8") {
   return tex;
 }
 
-function createClassicalStarChartLabel(title, subtitle) {
-  const cv = document.createElement("canvas");
-  cv.width = 1024;
-  cv.height = 240;
+// 1024×280 温暖复古羊皮纸绘本签条（大字号高可读性，并在霞鹜文楷加载完成后自动重绘高清纹理！）
+function drawStorybookRibbonCanvas(cv, title, subtitle) {
   const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
 
-  // 锐利半透明深靛蓝底衬胶囊，彻底告别糊边径向渐变
-  const padX = 110;
-  const padY = 26;
-  const w = 1024 - padX * 2;
-  const h = 240 - padY * 2;
+  const padX = 28;
+  const padY = 16;
+  const w = cv.width - padX * 2;
+  const h = cv.height - padY * 2;
   const r = h / 2;
 
+  ctx.save();
+  ctx.shadowColor = "rgba(10, 12, 30, 0.44)";
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 5;
+  const paperGrad = ctx.createLinearGradient(0, padY, 0, padY + h);
+  paperGrad.addColorStop(0, "rgba(253, 245, 228, 0.97)");
+  paperGrad.addColorStop(1, "rgba(240, 224, 191, 0.96)");
   ctx.beginPath();
   ctx.roundRect(padX, padY, w, h, r);
-  ctx.fillStyle = "rgba(8, 15, 34, 0.82)";
+  ctx.fillStyle = paperGrad;
   ctx.fill();
-  ctx.lineWidth = 2.4;
-  ctx.strokeStyle = "rgba(240, 199, 104, 0.58)";
+  ctx.restore();
+
+  // 外层鎏金细框 + 内层手绘虚线缝线
+  ctx.beginPath();
+  ctx.roundRect(padX, padY, w, h, r);
+  ctx.lineWidth = 4.0;
+  ctx.strokeStyle = "#c8923b";
   ctx.stroke();
 
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(padX + 12, padY + 12, w - 24, h - 24, r - 10);
+  ctx.setLineDash([10, 8]);
+  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = "rgba(166, 114, 44, 0.52)";
+  ctx.stroke();
+  ctx.restore();
+
+  // 左右两侧手绘小金星装饰
+  ctx.fillStyle = "#b87d28";
+  ctx.font = '400 34px "LXGW WenKai Screen", "Kaiti SC", Georgia, serif';
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "#fff3c4";
-  ctx.font = '600 46px "LXGW WenKai Screen", "Kaiti SC", "Songti SC", Georgia, serif';
-  ctx.fillText(title, 512, subtitle ? 96 : 120);
+  ctx.fillText("✦", padX + 46, cv.height / 2);
+  ctx.fillText("✦", padX + w - 46, cv.height / 2);
+
+  // 温暖深棕墨水主标题与肉桂暖褐副标题（100% 统一霞鹜文楷，大字号清晰易读）
+  ctx.fillStyle = "#2e1c0d";
+  ctx.font = '700 62px "LXGW WenKai Screen", "Kaiti SC", "STKaiti", Georgia, serif';
+  ctx.fillText(title, 512, subtitle ? 108 : 140);
 
   if (subtitle) {
-    ctx.fillStyle = "rgba(218, 232, 252, 0.94)";
-    ctx.font = '500 31px "LXGW WenKai Screen", "Kaiti SC", system-ui, sans-serif';
-    ctx.fillText(subtitle, 512, 156);
+    ctx.fillStyle = "#734c23";
+    ctx.font = '600 42px "LXGW WenKai Screen", "Kaiti SC", "STKaiti", Georgia, serif';
+    ctx.fillText(subtitle, 512, 184);
   }
+}
+
+function createClassicalStarChartLabel(title, subtitle, refreshList = null) {
+  const cv = document.createElement("canvas");
+  cv.width = 1024;
+  cv.height = 280;
+  drawStorybookRibbonCanvas(cv, title, subtitle);
 
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
   tex.anisotropy = 8;
+  if (refreshList) {
+    refreshList.push(() => {
+      drawStorybookRibbonCanvas(cv, title, subtitle);
+      tex.needsUpdate = true;
+    });
+  }
   return tex;
 }
 
@@ -250,7 +393,7 @@ function createMiniGlowingCamp(tentHex = "#ea8a2e", scale = 1) {
 const RELIEF_BOOST = 1.72;
 
 // 精雕超清微缩山海星球（112×84 高精度顶点 + 1.72x 立体山脊强化 + 清透海岸线 + 镜头正对地标）
-function buildDetailedMiniaturePlanet(spec) {
+function buildDetailedMiniaturePlanet(spec, refreshList = null) {
   const wrap = new THREE.Group();
   wrap.position.set(...spec.pos);
   const hitData = {
@@ -516,16 +659,16 @@ function buildDetailedMiniaturePlanet(spec) {
   // 收紧锋利菲涅尔轮廓光（不糊星球内部细节！）
   wrap.add(createCrispFresnelHalo(spec.r, spec.halo, 0.36));
 
-  // 1024×240 Retina 高清古典星图铭牌（置于星球正下方，干净醒目）
+  // 1024×248 复古暖米羊皮纸绘本签条（置于星球正下方，霞鹜文楷手写感）
   const label = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: createClassicalStarChartLabel(spec.labelTitle, spec.labelSub),
+      map: createClassicalStarChartLabel(spec.labelTitle, spec.labelSub, refreshList),
       transparent: true,
       depthWrite: false,
     })
   );
-  label.position.set(0, -(spec.r + 0.92), 0.4);
-  label.scale.set(4.5, 1.05, 1);
+  label.position.set(0, -(spec.r + 1.02), 0.45);
+  label.scale.set(5.6, 1.53, 1);
   wrap.add(label);
 
   // 隐形点击感应球，让微缩星球及其周围光晕都能轻松点中
@@ -547,7 +690,7 @@ function buildDetailedMiniaturePlanet(spec) {
   };
 }
 
-// 前景高山松林草甸营地山脊底座（正居中央双翼之间，零遮挡展示行者小人、篝火帐篷与玻璃罩玫瑰）
+// 前景《小王子》B-612 高山草甸小星球底座（行者金黄长围巾 + 小狐狸 + 玻璃罩红玫瑰 + 暖黄星灯篝火营地）
 function buildAlpineHikerPedestal() {
   const pedestal = new THREE.Group();
   const radius = 5.4;
@@ -557,9 +700,9 @@ function buildAlpineHikerPedestal() {
   const posAttr = geo.attributes.position;
   const colors = new Float32Array(posAttr.count * 3);
 
-  const cForest = new THREE.Color("#26523b");
-  const cMeadow = new THREE.Color("#5ca05b");
-  const cSnow = new THREE.Color("#eef5fc");
+  const cForest = new THREE.Color("#36624a");
+  const cMeadow = new THREE.Color("#79b067");
+  const cSnow = new THREE.Color("#faf1dc");
   const dir = new THREE.Vector3();
   const col = new THREE.Color();
 
@@ -585,18 +728,18 @@ function buildAlpineHikerPedestal() {
 
   const planetMesh = new THREE.Mesh(
     geo,
-    new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: STORYBOOK_GRAD })
+    new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: CRISP_RAMP })
   );
   pedestal.add(planetMesh);
-  pedestal.add(createCrispFresnelHalo(radius, "#93c5fd", 0.3));
+  pedestal.add(createCrispFresnelHalo(radius, "#f6d488", 0.32));
 
   const pinePlacements = [
-    [-0.36, 0.90, 0.20, 1.32, true],
-    [-0.25, 0.93, 0.24, 1.05, false],
-    [0.32, 0.91, 0.24, 1.25, true],
-    [0.44, 0.87, 0.20, 1.08, false],
-    [-0.14, 0.94, -0.22, 1.15, true],
-    [0.20, 0.94, -0.20, 1.22, true],
+    [-0.38, 0.89, 0.20, 1.28, true],
+    [-0.29, 0.92, 0.24, 1.02, false],
+    [0.33, 0.91, 0.24, 1.24, true],
+    [0.44, 0.87, 0.20, 1.06, false],
+    [-0.14, 0.94, -0.22, 1.14, true],
+    [0.20, 0.94, -0.20, 1.20, true],
   ];
   for (const [x, y, z, sc, snow] of pinePlacements) {
     const pDir = new THREE.Vector3(x, y, z).normalize();
@@ -606,30 +749,43 @@ function buildAlpineHikerPedestal() {
     pedestal.add(tree);
   }
 
-  // 右侧山脊暖橘帐篷与跳动篝火
+  // 右侧山脊：暖橘绘本帐篷 + 跳动篝火 +《小王子》点灯人的复古暖黄星光路灯
   const campGroup = new THREE.Group();
   const tent = new THREE.Mesh(
     new THREE.ConeGeometry(0.32, 0.40, 4),
     new THREE.MeshStandardMaterial({
       color: "#ea8a2e",
       emissive: "#d97706",
-      emissiveIntensity: 0.42,
+      emissiveIntensity: 0.44,
       roughness: 0.55,
     })
   );
-  tent.position.set(0.24, 0.18, -0.06);
+  tent.position.set(0.25, 0.18, -0.06);
   tent.rotation.y = Math.PI * 0.22;
   campGroup.add(tent);
 
   const flame = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.115, 0),
-    new THREE.MeshBasicMaterial({ color: "#ffe074" })
+    new THREE.MeshBasicMaterial({ color: "#ffe37e" })
   );
-  flame.position.set(-0.14, 0.13, 0.16);
+  flame.position.set(-0.13, 0.13, 0.16);
   campGroup.add(flame);
 
-  const fireLight = new THREE.PointLight("#ffad42", 1.5, 6.5);
-  fireLight.position.set(-0.14, 0.34, 0.16);
+  // 复古弯钩铁艺暖黄星灯
+  const postMat = new THREE.MeshToonMaterial({ color: "#3b2f2f", gradientMap: CRISP_RAMP });
+  const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.72, 6), postMat);
+  lampPost.position.set(0.04, 0.35, 0.14);
+  const lampArm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.02), postMat);
+  lampArm.position.set(-0.03, 0.70, 0.14);
+  const lampBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.068, 10, 8),
+    new THREE.MeshBasicMaterial({ color: "#fff0a6" })
+  );
+  lampBulb.position.set(-0.10, 0.64, 0.14);
+  campGroup.add(lampPost, lampArm, lampBulb);
+
+  const fireLight = new THREE.PointLight("#ffbe5c", 1.65, 7.2);
+  fireLight.position.set(-0.08, 0.48, 0.16);
   campGroup.add(fireLight);
 
   const campDir = new THREE.Vector3(0.17, 0.96, 0.22).normalize();
@@ -637,58 +793,141 @@ function buildAlpineHikerPedestal() {
   campGroup.quaternion.setFromUnitVectors(UP_VEC, campDir);
   pedestal.add(campGroup);
 
-  // 左侧山脊《小王子》玻璃罩红玫瑰
+  // 行者身旁：乖巧蹲坐仰望星海的《小王子》红棕小狐狸（白尖蓬松大尾巴）
+  const foxGroup = new THREE.Group();
+  const foxFur = new THREE.MeshToonMaterial({ color: "#de6b27", gradientMap: CRISP_RAMP });
+  const foxCream = new THREE.MeshToonMaterial({ color: "#fff5da", gradientMap: CRISP_RAMP });
+  const foxBody = new THREE.Mesh(new THREE.ConeGeometry(0.105, 0.24, 9), foxFur);
+  foxBody.position.y = 0.12;
+  const foxChest = new THREE.Mesh(new THREE.SphereGeometry(0.068, 8, 8), foxCream);
+  foxChest.position.set(0, 0.15, -0.045);
+  const foxHead = new THREE.Mesh(new THREE.SphereGeometry(0.088, 10, 8), foxFur);
+  foxHead.position.set(0, 0.27, -0.02);
+  const earGeo = new THREE.ConeGeometry(0.038, 0.095, 4);
+  const earL = new THREE.Mesh(earGeo, foxFur);
+  earL.position.set(-0.052, 0.35, -0.01);
+  earL.rotation.z = 0.18;
+  const earR = earL.clone();
+  earR.position.x = 0.052;
+  earR.rotation.z = -0.18;
+  const tailMain = new THREE.Mesh(new THREE.SphereGeometry(0.072, 8, 8), foxFur);
+  tailMain.scale.set(0.85, 0.85, 1.65);
+  tailMain.position.set(-0.09, 0.09, 0.09);
+  tailMain.rotation.y = -0.55;
+  const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), foxCream);
+  tailTip.position.set(-0.15, 0.11, 0.16);
+  foxGroup.add(foxBody, foxChest, foxHead, earL, earR, tailMain, tailTip);
+  const foxDir = new THREE.Vector3(-0.01, 0.976, 0.215).normalize();
+  foxGroup.position.copy(foxDir).multiplyScalar(surfaceAt(foxDir) - 0.01);
+  foxGroup.quaternion.setFromUnitVectors(UP_VEC, foxDir);
+  pedestal.add(foxGroup);
+
+  // 左侧山脊：晶莹玻璃罩红玫瑰（黄铜底座 + 翠绿双叶 + 玫瑰花苞）
   const roseGroup = new THREE.Group();
+  const brassBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.18, 0.195, 0.036, 16),
+    new THREE.MeshToonMaterial({ color: "#d4a24c", gradientMap: CRISP_RAMP })
+  );
+  brassBase.position.y = 0.018;
   const stem = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.015, 0.018, 0.26, 6),
+    new THREE.CylinderGeometry(0.016, 0.02, 0.28, 6),
     new THREE.MeshToonMaterial({ color: "#2e7d32", gradientMap: CRISP_RAMP })
   );
-  stem.position.y = 0.13;
+  stem.position.y = 0.15;
+  const leafGeo = new THREE.SphereGeometry(0.045, 7, 6);
+  leafGeo.scale(1.6, 0.35, 0.8);
+  const leafMat = new THREE.MeshToonMaterial({ color: "#43a047", gradientMap: CRISP_RAMP });
+  const leaf1 = new THREE.Mesh(leafGeo, leafMat);
+  leaf1.position.set(0.045, 0.16, 0);
+  leaf1.rotation.z = 0.45;
+  const leaf2 = leaf1.clone();
+  leaf2.position.set(-0.045, 0.13, 0);
+  leaf2.rotation.z = -0.45;
   const bloom = new THREE.Mesh(
-    new THREE.DodecahedronGeometry(0.082, 0),
+    new THREE.DodecahedronGeometry(0.096, 0),
     new THREE.MeshStandardMaterial({
       color: "#e11d48",
-      emissive: "#881337",
-      emissiveIntensity: 0.38,
-      roughness: 0.4,
+      emissive: "#be123c",
+      emissiveIntensity: 0.48,
+      roughness: 0.36,
     })
   );
-  bloom.position.y = 0.28;
+  bloom.position.y = 0.31;
   const glassDome = new THREE.Mesh(
-    new THREE.SphereGeometry(0.165, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.65),
+    new THREE.SphereGeometry(0.185, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.68),
     new THREE.MeshStandardMaterial({
-      color: "#e0f2fe",
+      color: "#fff8eb",
       transparent: true,
-      opacity: 0.26,
-      roughness: 0.08,
+      opacity: 0.25,
+      roughness: 0.06,
       side: THREE.DoubleSide,
     })
   );
-  glassDome.position.y = 0.15;
-  roseGroup.add(stem, bloom, glassDome);
+  glassDome.position.y = 0.16;
+  const domeKnob = new THREE.Mesh(
+    new THREE.SphereGeometry(0.028, 8, 8),
+    new THREE.MeshBasicMaterial({ color: "#fff8eb" })
+  );
+  domeKnob.position.y = 0.355;
+  roseGroup.add(brassBase, stem, leaf1, leaf2, bloom, glassDome, domeKnob);
 
-  const roseDir = new THREE.Vector3(-0.19, 0.955, 0.23).normalize();
+  const roseDir = new THREE.Vector3(-0.21, 0.952, 0.225).normalize();
   roseGroup.position.copy(roseDir).multiplyScalar(surfaceAt(roseDir) - 0.01);
   roseGroup.quaternion.setFromUnitVectors(UP_VEC, roseDir);
   pedestal.add(roseGroup);
 
+  // 《小王子》标志性随风飘扬的金黄色长围巾（精准锚定在行者脖颈处，随星风轻柔起伏！）
+  const scarfRoot = new THREE.Group();
+  const standDir = new THREE.Vector3(-0.08, 0.975, 0.20).normalize();
+  scarfRoot.position.copy(standDir).multiplyScalar(surfaceAt(standDir) + 0.80);
+  const scarfMat = new THREE.MeshToonMaterial({
+    color: "#fbbf24",
+    emissive: "#d97706",
+    emissiveIntensity: 0.18,
+    gradientMap: CRISP_RAMP,
+    side: THREE.DoubleSide,
+  });
+  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.042, 8, 16), scarfMat);
+  collarRing.rotation.x = Math.PI * 0.48;
+  scarfRoot.add(collarRing);
+
+  const scarfSegs = [];
+  for (let i = 0; i < 6; i++) {
+    const seg = new THREE.Mesh(
+      new THREE.BoxGeometry(0.15, 0.024, 0.095 - i * 0.006),
+      scarfMat
+    );
+    seg.position.set(-0.12 - i * 0.125, 0.02 + i * 0.022, 0.06 + i * 0.03);
+    scarfRoot.add(seg);
+    scarfSegs.push(seg);
+  }
+  pedestal.add(scarfRoot);
+
   pedestal.position.set(0, -9.85, 5.8);
-  return { pedestal, flame, fireLight, roseGroup, surfaceAt };
+  return { pedestal, flame, fireLight, roseGroup, foxGroup, scarfSegs, surfaceAt };
 }
 
 export function buildPrologueCosmosWorld() {
   const group = new THREE.Group();
   group.name = "prologue-cosmos-world";
+  const labelRefreshCallbacks = [];
 
-  // 1. 全景深空清透鎏金与月白星尘粒子（零雾化、针尖般锐利闪烁）
+  // 0. 远景《小王子》水彩天鹅绒夜幕与地平线暖杏晨曦 + 弯弯新月挂饰
+  const skyBackdrop = createStorybookSkyBackdrop();
+  group.add(skyBackdrop);
+
+  const { moonWrap, danglingStar } = buildStorybookCrescentMoon();
+  group.add(moonWrap);
+
+  // 1. 全景温暖鎏金、香槟与蜜桃粉星尘粒子 + 14 颗手绘剪纸四角金星（✦）
   const rand = seededRand(20260608);
-  const starCount = 420;
+  const starCount = 380;
   const starPos = new Float32Array(starCount * 3);
   const starColors = new Float32Array(starCount * 3);
   const palette = [
-    new THREE.Color("#f0c768"),
-    new THREE.Color("#f8efd8"),
-    new THREE.Color("#93c5fd"),
+    new THREE.Color("#f6cf78"),
+    new THREE.Color("#fff4dc"),
+    new THREE.Color("#f4b59a"),
     new THREE.Color("#fde68a"),
   ];
   for (let i = 0; i < starCount; i++) {
@@ -717,37 +956,59 @@ export function buildPrologueCosmosWorld() {
   const deepStars = new THREE.Points(starGeo, starMat);
   group.add(deepStars);
 
-  // 2. 三座超清 1024px 古星盘「未名星系」（正中主旋涡 + 左右远景双翼呼应）
+  const paperStarGeo = createFourPointStarShape(0.24, 0.072);
+  const paperStars = [];
+  const paperStarCoords = [
+    [-6.2, 6.1, -9.5, 1.05], [6.4, 5.9, -9.8, 0.95], [14.8, 5.4, -10.6, 1.18],
+    [-13.4, 1.2, -9.2, 0.82], [13.6, 0.9, -9.4, 0.86], [-2.8, 1.6, -8.8, 0.72],
+    [3.1, 1.5, -8.9, 0.76], [-8.4, -2.8, -8.6, 0.78], [8.5, -2.7, -8.6, 0.8],
+    [0.2, 6.5, -11.0, 0.9], [-11.2, 5.0, -10.4, 0.68], [11.4, 5.1, -10.2, 0.72],
+  ];
+  paperStarCoords.forEach(([sx, sy, sz, sc], idx) => {
+    const pMat = new THREE.MeshBasicMaterial({
+      color: idx % 3 === 0 ? "#fff3c4" : "#f7cf76",
+      transparent: true,
+      opacity: 0.9,
+      side: THREE.DoubleSide,
+    });
+    const pm = new THREE.Mesh(paperStarGeo, pMat);
+    pm.position.set(sx, sy, sz);
+    pm.scale.setScalar(sc);
+    group.add(pm);
+    paperStars.push({ mesh: pm, baseScale: sc, phase: idx * 1.15 });
+  });
+
+  // 2. 三座手绘水彩星轨「待驯养的未名星云」（正中主星云 + 左右远景双翼呼应）
   const unknownSpecs = [
     {
       pos: [0.0, 2.85, -10.2],
       tilt: [0.88, -0.06, 0.1],
       discSize: 8.2,
-      armColor: "#93c5fd",
-      title: "✦ 未名星系 · 点击开辟",
-      sub: "申领星际护照 · 点亮你的第一颗星",
-      labelScale: [5.2, 1.22, 1],
-      labelY: 2.32,
+      armColor: "#f7c982",
+      title: "未名小行星带 · 点击点亮",
+      sub: "翻开行者护照 · 种下你的第一颗星",
+      labelScale: [7.2, 1.96, 1],
+      labelY: 2.45,
     },
     {
       pos: [-15.8, -0.35, -13.0],
       tilt: [0.98, 0.24, -0.18],
       discSize: 5.5,
-      armColor: "#c4b5fd",
-      title: "✦ 待开辟星云",
-      sub: "虚位以待",
-      labelScale: [4.0, 0.94, 1],
-      labelY: 1.68,
+      armColor: "#f2b29b",
+      title: "待驯养的星云",
+      sub: "静候远方旅人",
+      labelScale: [5.4, 1.48, 1],
+      labelY: 1.78,
     },
     {
       pos: [16.0, -0.25, -13.2],
       tilt: [0.94, -0.26, 0.16],
       discSize: 5.5,
-      armColor: "#7dd3fc",
-      title: "✦ 远方未知星域",
-      sub: "静候行者",
-      labelScale: [4.0, 0.94, 1],
-      labelY: 1.68,
+      armColor: "#f5d38e",
+      title: "远方未知星域",
+      sub: "藏着谁的玫瑰",
+      labelScale: [5.4, 1.48, 1],
+      labelY: 1.78,
     },
   ];
 
@@ -757,7 +1018,7 @@ export function buildPrologueCosmosWorld() {
     gWrap.position.set(...u.pos);
     const hitData = {
       prologueAction: "uncharted-galaxy",
-      hoverTitle: "🪪 点击申领星际护照 · 点亮并命名这片未知星系",
+      hoverTitle: "✦ 点击翻开行者护照 · 在夜空种下属于你的第一颗小星球",
       wrapRef: gWrap,
     };
     gWrap.userData = hitData;
@@ -805,7 +1066,7 @@ export function buildPrologueCosmosWorld() {
 
     const label = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        map: createClassicalStarChartLabel(u.title, u.sub),
+        map: createClassicalStarChartLabel(u.title, u.sub, labelRefreshCallbacks),
         transparent: true,
         depthWrite: false,
       })
@@ -834,8 +1095,8 @@ export function buildPrologueCosmosWorld() {
       high: "#f4f8ff",
       coast: "#bfe6da",
       water: "#0ea5e9",
-      halo: "#7dd3fc",
-      labelTitle: "🏔️ 亚丁雪峰星",
+      halo: "#fae09e",
+      labelTitle: "B-612 · 亚丁雪峰星",
       labelSub: "清哥 · 苍山星河",
     },
     {
@@ -852,8 +1113,8 @@ export function buildPrologueCosmosWorld() {
       high: "#fde6b0",
       coast: "#fef3c7",
       water: "#e11d48",
-      halo: "#fbbf24",
-      labelTitle: "🏜️ 腾格里金沙星",
+      halo: "#fcd34d",
+      labelTitle: "B-325 · 腾格里金沙星",
       labelSub: "绿洲胡杨 · 乌兰红湖",
     },
     {
@@ -867,11 +1128,11 @@ export function buildPrologueCosmosWorld() {
       heroPitch: 0.14,
       low: "#2f6f4e",
       mid: "#70b868",
-      high: "#eef6ff",
-      coast: "#bae6fd",
+      high: "#f6f3e6",
+      coast: "#fde8b8",
       water: "#2563eb",
-      halo: "#86efac",
-      labelTitle: "🌲 天山云杉星",
+      halo: "#fde68a",
+      labelTitle: "B-326 · 天山云杉星",
       labelSub: "毡房牧歌 · 果子沟桥",
     },
     {
@@ -885,19 +1146,26 @@ export function buildPrologueCosmosWorld() {
       heroPitch: 0.15,
       low: "#2d6a4f",
       mid: "#68b06b",
-      high: "#e8f3dc",
+      high: "#f4f2de",
       coast: "#fde68a",
       water: "#0284c7",
-      halo: "#38bdf8",
-      labelTitle: "🌊 麦理浩海湾星",
+      halo: "#f9d58b",
+      labelTitle: "B-328 · 麦理浩海湾星",
       labelSub: "海角灯塔 · 追风白帆",
     },
   ];
   const miniPlanets = miniSpecs.map((s) => {
-    const mp = buildDetailedMiniaturePlanet(s);
+    const mp = buildDetailedMiniaturePlanet(s, labelRefreshCallbacks);
     group.add(mp.wrap);
     return mp;
   });
+
+  // WebFont「霞鹜文楷」异步加载就绪后，自动刷新全部 3D 羊皮纸签条纹理，确保全站与 3D 字体 100% 温暖统一！
+  if (typeof document !== "undefined" && document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      labelRefreshCallbacks.forEach((fn) => fn());
+    }).catch(() => {});
+  }
 
   // 4. 古星图金色虚线航迹（串联中央未名星系与四颗微缩星球）
   const constellationPairs = [
@@ -925,8 +1193,8 @@ export function buildPrologueCosmosWorld() {
     group.add(line);
   }
 
-  // 5. 底端中央无遮挡高山松林营地底座
-  const { pedestal, flame, fireLight, roseGroup, surfaceAt } = buildAlpineHikerPedestal();
+  // 5. 底端中央无遮挡《小王子》B-612 高山草甸底座
+  const { pedestal, flame, fireLight, roseGroup, foxGroup, scarfSegs, surfaceAt } = buildAlpineHikerPedestal();
   group.add(pedestal);
 
   const clickableMeshes = [
@@ -968,9 +1236,13 @@ export function buildPrologueCosmosWorld() {
       if (idx > 0) u.wrap.visible = !isNarrow;
     });
     if (isNarrow) {
+      moonWrap.position.set(-6.4, 7.1, -11.2);
+      moonWrap.scale.setScalar(0.78);
       pedestal.position.set(0, -7.25, 4.4);
       pedestal.scale.setScalar(0.84);
     } else {
+      moonWrap.position.set(-14.6, 5.55, -11.2);
+      moonWrap.scale.setScalar(1.0);
       const aspectAdjust = height < 820 ? 0.35 : 0;
       pedestal.position.set(0, -9.65 + aspectAdjust, 5.8);
       pedestal.scale.setScalar(1.0);
@@ -985,9 +1257,17 @@ export function buildPrologueCosmosWorld() {
     group.rotation.x = -curParallaxY * 0.04;
 
     deepStars.rotation.y = t * 0.008;
+    moonWrap.rotation.z = Math.sin(t * 0.65) * 0.045;
+    if (danglingStar) {
+      danglingStar.rotation.z = Math.sin(t * 1.6) * 0.22;
+    }
+    paperStars.forEach((ps) => {
+      const pulse = 0.84 + Math.sin(t * 2.1 + ps.phase) * 0.22;
+      ps.mesh.scale.setScalar(ps.baseScale * pulse);
+    });
 
     unknownGalaxies.forEach((u, idx) => {
-      u.disc.rotation.z = t * (idx % 2 === 0 ? 0.09 : -0.075);
+      u.disc.rotation.z = t * (idx % 2 === 0 ? 0.075 : -0.065);
       u.wrap.position.y = u.baseY + Math.sin(t * 0.65 + idx * 1.7) * 0.16;
       const goalScale = hoveredWrap === u.wrap ? 1.1 : 1.0;
       u.wrap.scale.lerp(new THREE.Vector3(goalScale, goalScale, goalScale), Math.min(1, dt * 8));
@@ -1002,10 +1282,20 @@ export function buildPrologueCosmosWorld() {
       mp.wrap.scale.lerp(new THREE.Vector3(goalScale, goalScale, goalScale), Math.min(1, dt * 8));
     });
 
+    if (scarfSegs?.length) {
+      scarfSegs.forEach((seg, idx) => {
+        const wave = Math.sin(t * 3.8 - idx * 0.72) * (0.018 + idx * 0.012);
+        seg.position.y = 0.02 + idx * 0.024 + wave;
+        seg.rotation.z = 0.14 + Math.cos(t * 3.8 - idx * 0.72) * 0.16;
+      });
+    }
+    if (foxGroup) {
+      foxGroup.rotation.z = Math.sin(t * 1.4) * 0.025;
+    }
     if (flame && fireLight) {
       const flicker = 0.92 + Math.sin(t * 11.5) * 0.1 + Math.cos(t * 17.3) * 0.06;
       flame.scale.setScalar(flicker);
-      fireLight.intensity = 1.45 * flicker;
+      fireLight.intensity = 1.55 * flicker;
     }
     if (roseGroup) {
       roseGroup.rotation.z = Math.sin(t * 1.3) * 0.03;
