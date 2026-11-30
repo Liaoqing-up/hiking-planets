@@ -18,7 +18,7 @@ import {
   getSurfaceRadius,
   latLonToUnitVec,
   seededRand,
-} from "./sphereMath.js?v=5.4.1-little-prince";
+} from "./sphereMath.js?v=5.4.2-cangshan-nebula";
 
 // 4 阶温暖《小王子》绘本色阶贴图（紫罗兰暮影 → 暖米烛光，NearestFilter 保持微缩山脊利落不发糊！）
 function createCrispToonRamp() {
@@ -1097,7 +1097,7 @@ export function buildPrologueCosmosWorld() {
       water: "#0ea5e9",
       halo: "#fae09e",
       labelTitle: "B-612 · 亚丁雪峰星",
-      labelSub: "清哥 · 苍山星河",
+      labelSub: "清哥 · 苍山星云",
     },
     {
       templateId: "tengger",
@@ -1119,8 +1119,8 @@ export function buildPrologueCosmosWorld() {
     },
     {
       templateId: "yili",
-      planetId: "kitty-wusun",
-      founderRole: "kitty",
+      planetId: "yili",
+      founderRole: "mine",
       pos: [-4.85, -1.05, -4.4],
       r: 1.98,
       propScale: 1.28,
@@ -1138,7 +1138,7 @@ export function buildPrologueCosmosWorld() {
     {
       templateId: "maclehose",
       planetId: "maclehose",
-      founderRole: "luca",
+      founderRole: "mine",
       pos: [4.95, -0.98, -4.3],
       r: 2.02,
       propScale: 1.30,

@@ -1,7 +1,7 @@
-import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.1-little-prince";
-import { CREATURE_CATALOG } from "./creatures3D.js?v=5.4.1-little-prince";
-import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.1-little-prince";
-import { computeSmartPhotoCrop, getSavedPhotoPan } from "./photoFocus.js?v=5.4.1-little-prince";
+import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.2-cangshan-nebula";
+import { CREATURE_CATALOG } from "./creatures3D.js?v=5.4.2-cangshan-nebula";
+import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.2-cangshan-nebula";
+import { computeSmartPhotoCrop, getSavedPhotoPan } from "./photoFocus.js?v=5.4.2-cangshan-nebula";
 
 const PORTRAIT_BG = {
   tengger: ["#2e1a12", "#8b4b22"],

@@ -1,5 +1,5 @@
-import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.1-little-prince";
-import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.1-little-prince";
+import { renderPlanetIllustration } from "./planetArt2D.js?v=5.4.2-cangshan-nebula";
+import { drawSiteQrStamp, drawPostmarkSeal, drawTravelerNameplate, resolveQrDomainLabel } from "./qrStamp.js?v=5.4.2-cangshan-nebula";
 
 function loadImg(url) {
   return new Promise((resolve) => {

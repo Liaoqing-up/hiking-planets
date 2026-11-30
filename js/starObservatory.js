@@ -39,7 +39,7 @@ export function resetSessionSeenPlanets() {
 }
 
 const FOUNDER_META = [
-  { role: "mine", accent: "#f59e0b", tag: "苍山星河", galaxyName: "清哥的苍山星河" },
+  { role: "mine", accent: "#f59e0b", tag: "苍山星云", galaxyName: "清哥的苍山星云" },
   { role: "kitty", accent: "#f472b6", tag: "猫耳星云", galaxyName: "Kitty 的猫耳星云" },
   { role: "miemie", accent: "#34d399", tag: "绵羊星云", galaxyName: "咩咩的绵羊星云" },
   { role: "luca", accent: "#38bdf8", tag: "追风星云", galaxyName: "Luca 的追风星云" },

@@ -5,11 +5,11 @@
  */
 
 import * as THREE from "three";
-import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.1-little-prince";
-import { KITTY_PLANETS, NEIGHBOR_PROFILES } from "./kittyUniverse.js?v=5.4.1-little-prince";
-import { MIEMIE_PLANETS } from "./miemieUniverse.js?v=5.4.1-little-prince";
-import { LUCA_PLANETS } from "./lucaUniverse.js?v=5.4.1-little-prince";
-import { latLonToUnitVec } from "./sphereMath.js?v=5.4.1-little-prince";
+import { PLANETS as MY_PLANETS } from "./data.js?v=5.4.2-cangshan-nebula";
+import { KITTY_PLANETS, NEIGHBOR_PROFILES } from "./kittyUniverse.js?v=5.4.2-cangshan-nebula";
+import { MIEMIE_PLANETS } from "./miemieUniverse.js?v=5.4.2-cangshan-nebula";
+import { LUCA_PLANETS } from "./lucaUniverse.js?v=5.4.2-cangshan-nebula";
+import { latLonToUnitVec } from "./sphereMath.js?v=5.4.2-cangshan-nebula";
 
 export const VALID_HOST_ROLES = ["mine", "kitty", "miemie", "luca"];
 
@@ -46,20 +46,20 @@ export const HOST_REGISTRY = {
     outfit: "mine-host",
     isCyclingCover: false,
     coverScale: 1.0,
-    docTitle: "清哥的苍山星河 · 山海皆星辰 | TRAILS AMONG THE STARS",
-    titleEyebrow: "AZURE PEAKS & STARRY SEAS · 苍山星河主场",
-    titleHeading: "清哥的苍山星河",
-    titlePoem: "有些山川太过辽阔，记忆便把走过的每一段路，凝成了一片只属于清哥的苍山星河。",
-    startBtnText: "✦ 开启清哥的苍山星河",
-    tabSelfText: "🏔️ 我的星系 (苍山星河)",
-    tabNeighborText: "🏔️ 清哥的苍山星河",
+    docTitle: "清哥的苍山星云 · 山海皆星辰 | TRAILS AMONG THE STARS",
+    titleEyebrow: "AZURE PEAKS NEBULA · 苍山星云主场",
+    titleHeading: "清哥的苍山星云",
+    titlePoem: "有些山川太过辽阔，记忆便把走过的每一段路，凝成了一片只属于清哥的苍山星云。",
+    startBtnText: "✦ 开启清哥的苍山星云",
+    tabSelfText: "🏔️ 我的星系 (苍山星云)",
+    tabNeighborText: "🏔️ 清哥的苍山星云",
     tabOrder: ["mine", "kitty", "miemie", "luca"],
-    switchToast: "🏔️ 已切换为清哥主场 · 苍山星河",
-    warpLabel: "✦ 跃迁至清哥的苍山星河 ✦",
-    mapHeadingSelf: "清哥的苍山星河",
-    mapHeadingNeighbor: "清哥的苍山星河",
-    mapLatin: "QINGGE'S AZURE PEAKS & STARRY SEAS · UNIVERSE A",
-    mapSubtitleNeighbor: "欢迎串门！这是清哥丈量过大漠、雪峰、峡谷与海湾点亮的苍山星河",
+    switchToast: "🏔️ 已切换为清哥主场 · 苍山星云",
+    warpLabel: "✦ 跃迁至清哥的苍山星云 ✦",
+    mapHeadingSelf: "清哥的苍山星云",
+    mapHeadingNeighbor: "清哥的苍山星云",
+    mapLatin: "QINGGE'S AZURE PEAKS NEBULA · UNIVERSE A",
+    mapSubtitleNeighbor: "欢迎串门！这是清哥丈量过大漠、雪峰、峡谷与海湾点亮的苍山星云",
     resColCls: "",
     resTagCls: "",
     coverWorld: {
